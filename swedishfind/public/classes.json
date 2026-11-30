@@ -1,5 +1,5 @@
 {
-  "timestamp": "2026-11-30T00:27:16.087Z",
+  "timestamp": "2026-11-30T09:06:12.481Z",
   "classes": [
     {
       "timestamp": "2026-11-30T09:00:00.000Z",
@@ -9,7 +9,7 @@
         "icon": "https://design.swedishfit.com/vac2a74b6435e6cbe/common/img/activity/icon_50_modere.svg"
       },
       "teacher": "Marie P",
-      "status": "AVAILABLE",
+      "status": "PASSED",
       "link": "https://www.swedishfit.fr/cours/detail/756986"
     },
     {
@@ -97,7 +97,7 @@
         "icon": "https://design.swedishfit.com/vac2a74b6435e6cbe/common/img/activity/icon_30_standard.svg"
       },
       "teacher": "Céline M",
-      "status": "AVAILABLE",
+      "status": "FULL",
       "link": "https://www.swedishfit.fr/cours/detail/754183"
     },
     {
@@ -108,7 +108,7 @@
         "icon": "https://design.swedishfit.com/vac2a74b6435e6cbe/common/img/activity/icon_80_pilates.svg"
       },
       "teacher": "Audrey A",
-      "status": "FULL",
+      "status": "AVAILABLE",
       "link": "https://www.swedishfit.fr/cours/detail/754202"
     },
     {
@@ -141,7 +141,7 @@
         "icon": "https://design.swedishfit.com/vac2a74b6435e6cbe/common/img/activity/icon_80_pilates.svg"
       },
       "teacher": "Malika B",
-      "status": "FULL",
+      "status": "AVAILABLE",
       "link": "https://www.swedishfit.fr/cours/detail/759494"
     },
     {
@@ -174,7 +174,7 @@
         "icon": "https://design.swedishfit.com/vac2a74b6435e6cbe/common/img/activity/icon_45_cardioflex.svg"
       },
       "teacher": "Céline M",
-      "status": "AVAILABLE",
+      "status": "FULL",
       "link": "https://www.swedishfit.fr/cours/detail/749009"
     },
     {
@@ -196,7 +196,7 @@
         "icon": "https://design.swedishfit.com/vac2a74b6435e6cbe/common/img/activity/icon_75_yoga.svg"
       },
       "teacher": "Marie D",
-      "status": "FULL",
+      "status": "AVAILABLE",
       "link": "https://www.swedishfit.fr/cours/detail/756511"
     },
     {
@@ -295,7 +295,7 @@
         "icon": "https://design.swedishfit.com/vac2a74b6435e6cbe/common/img/activity/icon_20_soft.svg"
       },
       "teacher": "Erika H",
-      "status": "FULL",
+      "status": "AVAILABLE",
       "link": "https://www.swedishfit.fr/cours/detail/759062"
     },
     {
@@ -317,7 +317,7 @@
         "icon": "https://design.swedishfit.com/vac2a74b6435e6cbe/common/img/activity/icon_80_pilates.svg"
       },
       "teacher": "Emmanuel R",
-      "status": "FULL",
+      "status": "AVAILABLE",
       "link": "https://www.swedishfit.fr/cours/detail/750742"
     },
     {
@@ -438,7 +438,7 @@
         "icon": "https://design.swedishfit.com/vac2a74b6435e6cbe/common/img/activity/icon_95_core.svg"
       },
       "teacher": "Chiara",
-      "status": "FULL",
+      "status": "AVAILABLE",
       "link": "https://www.swedishfit.fr/cours/detail/750511"
     },
     {
@@ -449,7 +449,7 @@
         "icon": "https://design.swedishfit.com/vac2a74b6435e6cbe/common/img/activity/icon_80_pilates.svg"
       },
       "teacher": "Florent CE",
-      "status": "FULL",
+      "status": "AVAILABLE",
       "link": "https://www.swedishfit.fr/cours/detail/756910"
     },
     {
@@ -526,7 +526,7 @@
         "icon": "https://design.swedishfit.com/vac2a74b6435e6cbe/common/img/activity/icon_75_yoga.svg"
       },
       "teacher": "Maria A",
-      "status": "AVAILABLE",
+      "status": "FULL",
       "link": "https://www.swedishfit.fr/cours/detail/748732"
     },
     {
@@ -580,7 +580,7 @@
         "name": "Standard",
         "icon": "https://design.swedishfit.com/vac2a74b6435e6cbe/common/img/activity/icon_30_standard.svg"
       },
-      "teacher": "Charlotte M",
+      "teacher": "Tiphaine H",
       "status": "AVAILABLE",
       "link": "https://www.swedishfit.fr/cours/detail/748584"
     },
@@ -625,7 +625,7 @@
         "icon": "https://design.swedishfit.com/vac2a74b6435e6cbe/common/img/activity/icon_80_pilates.svg"
       },
       "teacher": "Erika H",
-      "status": "FULL",
+      "status": "AVAILABLE",
       "link": "https://www.swedishfit.fr/cours/detail/759078"
     },
     {
@@ -679,7 +679,7 @@
         "name": "Core",
         "icon": "https://design.swedishfit.com/vac2a74b6435e6cbe/common/img/activity/icon_95_core.svg"
       },
-      "teacher": "Animateur Swedish Fit",
+      "teacher": "Claudie C",
       "status": "AVAILABLE",
       "link": "https://www.swedishfit.fr/cours/detail/749460"
     },
@@ -856,7 +856,7 @@
         "icon": "https://design.swedishfit.com/vac2a74b6435e6cbe/common/img/activity/icon_30_standard.svg"
       },
       "teacher": "Léa",
-      "status": "FULL",
+      "status": "AVAILABLE",
       "link": "https://www.swedishfit.fr/cours/detail/748973"
     },
     {
@@ -1164,7 +1164,7 @@
         "icon": "https://design.swedishfit.com/vac2a74b6435e6cbe/common/img/activity/icon_75_yoga.svg"
       },
       "teacher": "Erwan",
-      "status": "FULL",
+      "status": "AVAILABLE",
       "link": "https://www.swedishfit.fr/cours/detail/760787"
     },
     {
@@ -1230,7 +1230,7 @@
         "icon": "https://design.swedishfit.com/vac2a74b6435e6cbe/common/img/activity/icon_75_yoga.svg"
       },
       "teacher": "Marine Gi",
-      "status": "FULL",
+      "status": "AVAILABLE",
       "link": "https://www.swedishfit.fr/cours/detail/749095"
     },
     {
@@ -1263,7 +1263,7 @@
         "icon": "https://design.swedishfit.com/vac2a74b6435e6cbe/common/img/activity/icon_44_renfomax.svg"
       },
       "teacher": "Daniel",
-      "status": "FULL",
+      "status": "AVAILABLE",
       "link": "https://www.swedishfit.fr/cours/detail/761065"
     },
     {
@@ -1285,7 +1285,7 @@
         "icon": "https://design.swedishfit.com/vac2a74b6435e6cbe/common/img/activity/icon_75_yoga.svg"
       },
       "teacher": "Marine L",
-      "status": "AVAILABLE",
+      "status": "FULL",
       "link": "https://www.swedishfit.fr/cours/detail/753555"
     },
     {
@@ -1406,7 +1406,7 @@
         "icon": "https://design.swedishfit.com/vac2a74b6435e6cbe/common/img/activity/icon_30_standard.svg"
       },
       "teacher": "Floriane",
-      "status": "AVAILABLE",
+      "status": "FULL",
       "link": "https://www.swedishfit.fr/cours/detail/750546"
     },
     {
@@ -1769,7 +1769,7 @@
         "icon": "https://design.swedishfit.com/vac2a74b6435e6cbe/common/img/activity/icon_30_standard.svg"
       },
       "teacher": "Barbara L",
-      "status": "FULL",
+      "status": "AVAILABLE",
       "link": "https://www.swedishfit.fr/cours/detail/760704"
     },
     {
@@ -1791,7 +1791,7 @@
         "icon": "https://design.swedishfit.com/vac2a74b6435e6cbe/common/img/activity/icon_80_pilates.svg"
       },
       "teacher": "Katia",
-      "status": "AVAILABLE",
+      "status": "FULL",
       "link": "https://www.swedishfit.fr/cours/detail/748789"
     },
     {
@@ -2693,7 +2693,7 @@
         "icon": "https://design.swedishfit.com/vac2a74b6435e6cbe/common/img/activity/icon_20_soft.svg"
       },
       "teacher": "Alexis D",
-      "status": "AVAILABLE",
+      "status": "FULL",
       "link": "https://www.swedishfit.fr/cours/detail/752643"
     },
     {
