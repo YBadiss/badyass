@@ -21,19 +21,16 @@ const guessesNewestFirst = computed(() =>
 
 <template>
   <div v-if="guesses.length > 0" class="guesses-container">
-    <div v-if="isGameOver && !isGameWon && targetPlayer" class="header-section">
-      <div class="answer-divider">
-        <span>The answer was:</span>
-      </div>
+    <div class="guesses-list">
+      <!-- On a loss, the answer sits on top of the guesses so they can be compared -->
       <PlayerGuess
+        v-if="isGameOver && !isGameWon && targetPlayer"
         :index="null"
         :guess="targetPlayer"
         :max-guesses="maxGuesses"
         :target-player="targetPlayer"
         class="answer-guess"
       />
-    </div>
-    <div class="guesses-list">
       <PlayerGuess
         v-for="{ guess, index } in guessesNewestFirst"
         :key="`guess-${index}`"
@@ -54,45 +51,11 @@ const guessesNewestFirst = computed(() =>
   padding: 0;
 }
 
-.header-section {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 0.5rem;
-  margin-bottom: 1rem;
-}
-
 .guesses-list {
   display: flex;
   flex-direction: column;
   gap: 0.4rem;
   margin-bottom: 1rem;
-}
-
-.answer-divider {
-  text-align: center;
-  padding: 1rem 0;
-  color: #ffffff;
-  font-size: 1rem;
-  font-weight: 600;
-  position: relative;
-}
-
-.answer-divider span {
-  background: #1a1a1a;
-  padding: 0 1rem;
-  position: relative;
-  z-index: 1;
-}
-
-.answer-divider::before {
-  content: '';
-  position: absolute;
-  top: 50%;
-  left: 0;
-  right: 0;
-  height: 2px;
-  background: #667eea;
 }
 
 .answer-guess {
