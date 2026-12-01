@@ -13,6 +13,12 @@ server {
     add_header Content-Security-Policy "frame-ancestors 'self'" always;
     add_header X-Frame-Options "SAMEORIGIN" always;
 
+    # The game data (public/*.json, ~3 MB) compresses ~5x. Ubuntu's nginx.conf only gzips HTML.
+    gzip on;
+    gzip_vary on;
+    gzip_comp_level 6;
+    gzip_types application/json application/javascript text/css image/svg+xml;
+
     # Location block for root (home page) - override root
     location / {
         try_files $uri $uri/ /index.html;
