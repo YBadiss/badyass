@@ -1,4 +1,4 @@
-function mulberry32(seed: number): () => number {
+export function mulberry32(seed: number): () => number {
   let a = seed >>> 0 // force to 32-bit unsigned
 
   return function () {

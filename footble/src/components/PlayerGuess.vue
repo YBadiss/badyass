@@ -54,11 +54,11 @@ const isCitizenshipMatch = (alpha2: string): boolean => {
 }
 
 const ageDisplay = computed(() => {
-  return `${props.guess.age.toString()} years old`
+  return `${props.guess.age} y/o`
 })
 
 const clubDisplay = computed(() => {
-  return `${clubSimilarity.value * props.targetPlayer!.clubIds.length}/${props.targetPlayer!.clubIds.length} Clubs`
+  return `${clubSimilarity.value * props.targetPlayer!.clubIds.length}/${props.targetPlayer!.clubIds.length} clubs`
 })
 </script>
 
@@ -112,7 +112,7 @@ const clubDisplay = computed(() => {
 
 <style scoped>
 .guess-item {
-  padding: 1rem;
+  padding: 0.5rem 0.75rem;
   background: #1a1a1a;
   border: 2px solid #333;
   border-radius: 8px;
@@ -142,19 +142,22 @@ const clubDisplay = computed(() => {
 .guess-content {
   display: flex;
   flex-direction: column;
-  gap: 0.75rem;
+  gap: 0.4rem;
 }
 
 .guess-header {
   display: flex;
   justify-content: space-between;
   align-items: center;
-  gap: 1rem;
+  gap: 0.5rem;
+  font-size: 0.8rem;
+  color: #9ca3af;
 }
 
 .guess-name {
   color: #ffffff;
-  font-size: 1.125rem;
+  font-size: 1rem;
+  font-weight: 600;
   text-decoration: underline;
   transition: color 0.2s ease;
   flex: 1;
@@ -174,17 +177,18 @@ const clubDisplay = computed(() => {
 
 .characteristics {
   display: flex;
-  gap: 0.5rem;
+  gap: 0.35rem;
   flex-wrap: wrap;
 }
 
 .characteristic {
-  padding: 0.5rem 0.75rem;
+  padding: 0.2rem 0.5rem;
   border-radius: 6px;
   display: flex;
   gap: 0.5rem;
   align-items: center;
-  font-size: 0.875rem;
+  font-size: 0.8rem;
+  white-space: nowrap;
   border: 2px solid;
 }
 
@@ -222,7 +226,7 @@ const clubDisplay = computed(() => {
   display: flex;
   gap: 0.25rem;
   align-items: center;
-  padding: 0.2rem 0.4rem;
+  padding: 0.1rem 0.3rem;
   border-radius: 6px;
   border: 2px solid;
 }
@@ -248,7 +252,7 @@ const clubDisplay = computed(() => {
 }
 
 .flag-circle {
-  padding: 0.15rem 0.25rem;
+  padding: 0.05rem 0.2rem;
   border-radius: 3px;
   display: flex;
   align-items: center;
@@ -269,7 +273,7 @@ const clubDisplay = computed(() => {
 }
 
 .flag-circle .fi {
-  font-size: 1rem;
+  font-size: 0.85rem;
   line-height: 1;
 }
 </style>
