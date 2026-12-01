@@ -185,16 +185,6 @@ const fetchClubs = async (filepath: string): Promise<Club[]> => {
   }
 }
 
-const cleanPlayerName = (name: string): string => {
-  return (
-    name
-      // Remove accents by decomposing and removing diacritical marks
-      .normalize('NFD')
-      .replace(/[\u0300-\u036f]/g, '')
-      // Remove non-ASCII characters
-      .replace(/[^\x20-\x7F]/g, '')
-      // Clean up any extra spaces
-      .replace(/\s+/g, ' ')
-      .trim()
-  )
-}
+// Names are shown as written (Ødegaard, Altıntop): search/matching ignores accents instead
+// (see search.ts). Only stray whitespace is tidied.
+const cleanPlayerName = (name: string): string => name.replace(/\s+/g, ' ').trim()

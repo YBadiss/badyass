@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import type { ChallengeOption } from './CustomChallenge.vue'
 import CustomChallenge from './CustomChallenge.vue'
 import { t, type MessageKey } from '../i18n.ts'
 
@@ -6,8 +7,8 @@ export type ChallengeKind = 'club' | 'player'
 
 interface Props {
   kind: ChallengeKind
-  clubMapping: Record<string, string> | null
-  playerMapping: Record<string, string> | null
+  clubOptions: ChallengeOption[]
+  playerOptions: ChallengeOption[]
 }
 
 const props = defineProps<Props>()
@@ -46,7 +47,7 @@ const CHALLENGES: Record<
       </div>
       <div class="menu-content">
         <CustomChallenge
-          :mapping="kind === 'club' ? props.clubMapping : props.playerMapping"
+          :options="kind === 'club' ? props.clubOptions : props.playerOptions"
           :url-param="kind"
           :description="t(CHALLENGES[kind].description)"
           :placeholder="t(CHALLENGES[kind].placeholder)"

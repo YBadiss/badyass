@@ -37,37 +37,23 @@ const showTutorial = () => {
   tutorialPopupRef.value?.showTutorial()
 }
 
-const clubMapping = computed(() => {
-  return (
-    gameState.clubs.reduce(
-      (acc, club) => {
-        acc[club.name] = club.id
-        return acc
-      },
-      {} as Record<string, string>
-    ) || null
-  )
-})
+const clubOptions = computed(() => gameState.clubs.map(c => ({ id: c.id, name: c.name })))
 
-const playerMapping = computed(() => {
-  return (
-    gameState.allPlayers.reduce(
-      (acc, player) => {
-        acc[player.name] = player.id
-        return acc
-      },
-      {} as Record<string, string>
-    ) || null
-  )
-})
+const playerOptions = computed(() =>
+  gameState.allPlayers.map(p => ({
+    id: p.id,
+    name: p.name,
+    detail: p.date_of_birth?.slice(0, 4)
+  }))
+)
 </script>
 
 <template>
   <div id="app">
     <AppHeader
       :club="gameState.customClub"
-      :club-mapping="clubMapping"
-      :player-mapping="playerMapping"
+      :club-options="clubOptions"
+      :player-options="playerOptions"
       @show-tutorial="showTutorial"
     >
     </AppHeader>

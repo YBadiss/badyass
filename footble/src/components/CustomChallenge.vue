@@ -1,10 +1,17 @@
 <script setup lang="ts">
 import { t } from '../i18n.ts'
-import { computed, ref } from 'vue'
-import AutoComplete from 'primevue/autocomplete'
+import { ref } from 'vue'
+import AutoComplete, { type AutoCompleteCompleteEvent } from 'primevue/autocomplete'
+import { searchByName } from '../search.ts'
+
+export interface ChallengeOption {
+  id: string
+  name: string
+  detail?: string // shown in grey, tells apart players with the same name
+}
 
 interface Props {
-  mapping: Record<string, string> | null
+  options: ChallengeOption[]
   urlParam: string
   title?: string
   description: string
@@ -16,45 +23,31 @@ interface Props {
 
 const props = defineProps<Props>()
 
-const enteredValue = ref('')
-const selectedValue = ref<string | null>(null)
+const enteredValue = ref<string | ChallengeOption>('')
+const selected = ref<ChallengeOption | null>(null)
+const suggestions = ref<ChallengeOption[]>([])
 
-const values = computed(() => {
-  return Object.keys(props.mapping || {})
-})
-
-const filteredValues = computed(() => {
-  if (values.value && enteredValue.value.length > 0) {
-    return values.value
-      .filter(v => v.toLowerCase().includes(enteredValue.value.toLowerCase()))
-      .slice(0, 10)
-  }
-  return []
-})
-
-const search = () => {
-  return filteredValues
+const search = (event: AutoCompleteCompleteEvent) => {
+  suggestions.value = searchByName(props.options, event.query)
+  // typing again after a pick means a new search
+  if (selected.value && event.query !== selected.value.name) selected.value = null
 }
 
-const handleSelect = () => {
-  const newValue = values.value?.find(v => v === enteredValue.value)
-  if (newValue) {
-    selectedValue.value = newValue
-  }
+const handleSelect = (event: { value: ChallengeOption }) => {
+  selected.value = event.value
 }
 
 const isCopied = ref(false)
 
-const challengeUrl = () => {
-  const key = props.mapping && selectedValue.value ? props.mapping[selectedValue.value] : null
-  return key
-    ? `${window.location.origin}${window.location.pathname}?${props.urlParam}=${key}`
+const challengeUrl = () =>
+  selected.value
+    ? `${window.location.origin}${window.location.pathname}?${props.urlParam}=${selected.value.id}`
     : null
-}
 
 const reset = () => {
   enteredValue.value = ''
-  selectedValue.value = null
+  selected.value = null
+  suggestions.value = []
 }
 
 const openChallenge = () => {
@@ -99,23 +92,32 @@ const shareChallenge = async () => {
     <div class="challenge-content">
       <AutoComplete
         v-model="enteredValue"
-        :suggestions="filteredValues"
+        :suggestions="suggestions"
+        option-label="name"
+        :delay="0"
         :placeholder="placeholder"
         class="challenge-search"
         @complete="search"
-        @item-select="handleSelect"
-      />
+        @option-select="handleSelect"
+      >
+        <template #option="{ option }">
+          <div class="option">
+            <span class="option-name">{{ option.name }}</span>
+            <span v-if="option.detail" class="option-detail">{{ option.detail }}</span>
+          </div>
+        </template>
+      </AutoComplete>
 
       <button
         v-if="action === 'share'"
         class="challenge-button"
         :class="{ copied: isCopied }"
-        :disabled="!selectedValue"
+        :disabled="!selected"
         @click="shareChallenge"
       >
         {{ isCopied ? t('copied') : t('share') }}
       </button>
-      <button v-else class="challenge-button" :disabled="!selectedValue" @click="openChallenge">
+      <button v-else class="challenge-button" :disabled="!selected" @click="openChallenge">
         {{ t('play') }}
       </button>
     </div>
