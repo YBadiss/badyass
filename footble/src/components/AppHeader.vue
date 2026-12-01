@@ -1,6 +1,6 @@
 <script setup lang="ts">
-import { ref, defineProps, defineExpose, defineEmits } from 'vue'
-import Menu from './Menu.vue'
+import { ref } from 'vue'
+import Menu, { type ChallengeKind } from './Menu.vue'
 import type Club from '../models/Club'
 
 const props = defineProps<{
@@ -9,120 +9,121 @@ const props = defineProps<{
   playerMapping: Record<string, string> | null
 }>()
 
-const isMenuOpen = ref(false)
-
-const toggleMenu = () => {
-  isMenuOpen.value = !isMenuOpen.value
-}
-
-const closeMenu = () => {
-  isMenuOpen.value = false
-}
-
 const emit = defineEmits<{
   showTutorial: []
 }>()
 
-const showTutorial = () => {
-  emit('showTutorial')
-}
-
-defineExpose({ isMenuOpen, closeMenu, showTutorial })
+const openChallenge = ref<ChallengeKind | null>(null)
 </script>
 
 <template>
   <header class="app-header">
-    <h1 class="logo-title">
+    <a class="logo-title" href="./" title="Today's player">
       <img v-if="club" :src="club.logoUrl" :alt="club.name" class="club-logo" />
-      <span>F</span>
-      <img src="/footble-icon.png" alt="o" class="logo-icon" />
-      <span>otble</span>
-    </h1>
-    <button class="menu-button" aria-label="Menu" @click="toggleMenu">
-      <div class="hamburger">
-        <span></span>
-        <span></span>
-        <span></span>
-      </div>
-    </button>
+      <h1 :class="{ 'with-club': club }">
+        <span>F</span>
+        <img src="/footble-icon.png" alt="o" class="logo-icon" />
+        <span>otble</span>
+      </h1>
+    </a>
+    <nav class="header-actions">
+      <button class="header-button" @click="openChallenge = 'club'">Club</button>
+      <button class="header-button" @click="openChallenge = 'player'">Player</button>
+      <button class="header-button help" aria-label="How to play" @click="emit('showTutorial')">
+        ?
+      </button>
+    </nav>
 
-    <!-- Menu Popup -->
     <Transition name="fade">
       <Menu
-        v-if="isMenuOpen"
+        v-if="openChallenge"
+        :kind="openChallenge"
         :club-mapping="props.clubMapping"
         :player-mapping="props.playerMapping"
-        @close="closeMenu"
-        @show-tutorial="showTutorial"
-      >
-      </Menu>
+        @close="openChallenge = null"
+      />
     </Transition>
   </header>
 </template>
 
 <style scoped>
 .app-header {
-  position: relative;
   display: flex;
   align-items: center;
-  justify-content: center;
-  margin-bottom: 0.5rem;
-}
-
-h1 {
-  font-size: 3rem;
-  font-weight: 700;
-  color: #667eea;
+  justify-content: space-between;
+  gap: 0.5rem;
+  width: 100%;
+  max-width: 600px;
+  margin: 0 auto 0.25rem;
 }
 
 .logo-title {
   display: flex;
   align-items: center;
-  gap: 0;
+  gap: 0.4rem;
+  text-decoration: none;
+  min-width: 0;
+}
+
+h1 {
+  display: flex;
+  align-items: center;
+  font-size: 2.25rem;
+  font-weight: 700;
+  color: #667eea;
+}
+
+/* make room for the club logo on narrow phones */
+h1.with-club {
+  font-size: clamp(1.6rem, 7.5vw, 2.25rem);
+}
+
+h1.with-club .logo-icon {
+  height: 0.62em;
+  margin-top: 0.2em;
 }
 
 .logo-icon {
-  height: 1.9rem;
+  height: 1.4rem;
   width: auto;
-  margin: 0.6rem -0.1rem 0;
+  margin: 0.45rem -0.08rem 0;
   display: inline-block;
 }
 
 .club-logo {
-  height: 4rem;
+  height: 2.25rem;
   width: auto;
-  margin-right: 0.5rem;
-  display: inline-block;
   border-radius: 4px;
 }
 
-.menu-button {
-  position: absolute;
-  right: 0;
-  background: none;
-  border: none;
-  cursor: pointer;
-  padding: 0.5rem;
-  z-index: 10;
-}
-
-.hamburger {
+.header-actions {
   display: flex;
-  flex-direction: column;
-  gap: 6px;
-  width: 30px;
+  align-items: center;
+  gap: 0.35rem;
+  flex-shrink: 0;
 }
 
-.hamburger span {
-  display: block;
-  height: 3px;
+.header-button {
+  height: 2rem;
+  padding: 0 0.7rem;
+  border: 2px solid #667eea;
+  border-radius: 999px;
+  background: transparent;
+  color: #ffffff;
+  font-family: inherit;
+  font-size: 0.85rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.2s ease;
+}
+
+.header-button:hover {
   background: #667eea;
-  border-radius: 2px;
-  transition: all 0.3s ease;
 }
 
-.menu-button:hover .hamburger span {
-  background: #764ba2;
+.header-button.help {
+  width: 2rem;
+  padding: 0;
 }
 
 /* Transitions */

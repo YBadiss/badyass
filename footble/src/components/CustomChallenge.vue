@@ -5,9 +5,12 @@ import AutoComplete from 'primevue/autocomplete'
 interface Props {
   mapping: Record<string, string> | null
   urlParam: string
-  title: string
+  title?: string
   description: string
   placeholder: string
+  // 'play' opens the challenge in a new tab; 'share' sends the link to someone else
+  // (the person choosing a player already knows the answer).
+  action: 'play' | 'share'
 }
 
 const props = defineProps<Props>()
@@ -39,21 +42,57 @@ const handleSelect = () => {
   }
 }
 
-const openChallenge = () => {
+const isCopied = ref(false)
+
+const challengeUrl = () => {
   const key = props.mapping && selectedValue.value ? props.mapping[selectedValue.value] : null
-  if (key) {
-    const url = `${window.location.origin}${window.location.pathname}?${props.urlParam}=${key}`
-    window.open(url, '_blank')
-    // Reset selection
-    enteredValue.value = ''
-    selectedValue.value = null
+  return key
+    ? `${window.location.origin}${window.location.pathname}?${props.urlParam}=${key}`
+    : null
+}
+
+const reset = () => {
+  enteredValue.value = ''
+  selectedValue.value = null
+}
+
+const openChallenge = () => {
+  const url = challengeUrl()
+  if (!url) return
+  window.open(url, '_blank')
+  reset()
+}
+
+const shareChallenge = async () => {
+  const url = challengeUrl()
+  if (!url) return
+  // Never put the player's name in the message: it is the answer.
+  const text = 'Can you guess this player? ⚽'
+  if (navigator.share) {
+    try {
+      await navigator.share({ title: 'Footble', text, url })
+      reset()
+    } catch (err) {
+      if ((err as Error).name !== 'AbortError') console.error('Share failed:', err)
+    }
+    return
+  }
+  try {
+    await navigator.clipboard.writeText(`${text}\n${url}`)
+    isCopied.value = true
+    setTimeout(() => {
+      isCopied.value = false
+      reset()
+    }, 2000)
+  } catch (err) {
+    console.error('Copy failed:', err)
   }
 }
 </script>
 
 <template>
   <div class="custom-challenge">
-    <h3>{{ title }}</h3>
+    <h3 v-if="title">{{ title }}</h3>
     <p class="menu-description">{{ description }}</p>
 
     <div class="challenge-content">
@@ -66,8 +105,17 @@ const openChallenge = () => {
         @item-select="handleSelect"
       />
 
-      <button class="challenge-button" :disabled="!selectedValue" @click="openChallenge">
-        Open Challenge
+      <button
+        v-if="action === 'share'"
+        class="challenge-button"
+        :class="{ copied: isCopied }"
+        :disabled="!selectedValue"
+        @click="shareChallenge"
+      >
+        {{ isCopied ? 'Copied!' : 'Share' }}
+      </button>
+      <button v-else class="challenge-button" :disabled="!selectedValue" @click="openChallenge">
+        Play
       </button>
     </div>
   </div>
@@ -77,11 +125,7 @@ const openChallenge = () => {
 .custom-challenge {
   display: flex;
   flex-direction: column;
-  gap: 1rem;
-  padding: 1rem;
-  background: #2a2a2a;
-  border-radius: 8px;
-  border: 1px solid #444;
+  gap: 0.5rem;
 }
 
 .custom-challenge h3 {
@@ -91,19 +135,19 @@ const openChallenge = () => {
 }
 
 .menu-description {
-  color: #999;
-  font-size: 0.875rem;
+  color: #9ca3af;
+  font-size: 0.85rem;
   margin: 0;
 }
 
 .challenge-content {
   display: flex;
-  flex-direction: column;
-  gap: 0.75rem;
+  gap: 0.4rem;
 }
 
 .challenge-search {
-  width: 100%;
+  flex: 1;
+  min-width: 0;
 }
 
 :deep(.p-autocomplete) {
@@ -112,8 +156,8 @@ const openChallenge = () => {
 
 :deep(.p-autocomplete-input) {
   width: 100%;
-  padding: 0.75rem;
-  font-size: 1rem;
+  padding: 0.5rem 0.65rem;
+  font-size: 1rem; /* below 16px, iOS zooms in on focus */
   border: 2px solid #667eea;
   border-radius: 6px;
   background: #ffffff;
@@ -132,7 +176,9 @@ const openChallenge = () => {
 }
 
 .challenge-button {
-  padding: 0.75rem 1rem;
+  padding: 0 1rem;
+  min-width: 6rem; /* same width for "Share", "Copied!" and "Play" */
+  white-space: nowrap;
   background: #667eea;
   color: #ffffff;
   border: none;
@@ -149,6 +195,10 @@ const openChallenge = () => {
 
 .challenge-button:active:not(:disabled) {
   transform: scale(0.98);
+}
+
+.challenge-button.copied {
+  background: #764ba2;
 }
 
 .challenge-button:disabled {
