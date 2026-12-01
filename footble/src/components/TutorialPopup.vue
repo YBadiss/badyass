@@ -40,34 +40,40 @@ defineExpose({ showTutorial })
     <div v-if="isVisible" class="tutorial-overlay" @click="closeTutorial">
       <div class="tutorial-popup" @click.stop>
         <div class="tutorial-header">
-          <h2>How to Play</h2>
-          <button class="close-button" @click="closeTutorial">&times;</button>
+          <h2>How to play</h2>
+          <button class="close-button" aria-label="Close" @click="closeTutorial">&times;</button>
         </div>
 
         <div class="tutorial-content">
-          <div class="tutorial-section">
-            <p class="tutorial-text">
-              Welcome to Footble! Find the player of the day based on their transfer history.
-            </p>
+          <p class="tutorial-intro">Guess the player of the day from the clubs they played for.</p>
+
+          <div class="tutorial-step">
+            <img src="/tuto-guess.png" alt="Two guesses compared with the answer" />
+            <ul>
+              <li>
+                Each guess is compared on <b>position</b>, <b>nationality</b>, <b>age</b> and
+                <b>clubs</b>: <span class="green">green</span> is a match,
+                <span class="yellow">yellow</span> and <span class="orange">orange</span> are close,
+                <span class="red">red</span> is far.
+              </li>
+              <li>Each wrong guess reveals more of the player's face.</li>
+            </ul>
           </div>
 
-          <div class="tutorial-images">
-            <div class="tutorial-image-container">
-              <img src="/tuto2.png" alt="Tutorial step 2" class="tutorial-image" />
-              <p class="image-caption">
-                Players are rated by their similarity to the player of the day.
-              </p>
-            </div>
-
-            <div class="tutorial-image-container">
-              <img src="/tuto3.png" alt="Tutorial step 3" class="tutorial-image" />
-              <p class="image-caption">Find the player of the day in the list of players to win!</p>
-            </div>
+          <div class="tutorial-step">
+            <img src="/tuto-win.png" alt="The answer found on the third guess" />
+            <ul>
+              <li>You have <b>6 guesses</b>. A new player every day, then share your result.</li>
+              <li>
+                Use <b>Club</b> for players from your club, <b>Player</b> to send a friend any
+                player.
+              </li>
+            </ul>
           </div>
         </div>
 
         <div class="tutorial-footer">
-          <button class="start-button" @click="closeTutorial">Got it, let's play!</button>
+          <button class="start-button" @click="closeTutorial">Let's play!</button>
         </div>
       </div>
     </div>
@@ -77,10 +83,7 @@ defineExpose({ showTutorial })
 <style scoped>
 .tutorial-overlay {
   position: fixed;
-  top: 0;
-  left: 0;
-  right: 0;
-  bottom: 0;
+  inset: 0;
   background: rgba(0, 0, 0, 0.8);
   display: flex;
   align-items: center;
@@ -93,9 +96,9 @@ defineExpose({ showTutorial })
   background: #1a1a1a;
   border: 2px solid #667eea;
   border-radius: 12px;
-  max-width: 800px;
+  max-width: 560px;
   width: 100%;
-  max-height: 90vh;
+  max-height: 92vh;
   overflow-y: auto;
   box-shadow: 0 10px 40px rgba(0, 0, 0, 0.8);
 }
@@ -104,12 +107,11 @@ defineExpose({ showTutorial })
   display: flex;
   justify-content: space-between;
   align-items: center;
-  padding: 1.5rem;
-  border-bottom: 2px solid #333;
+  padding: 0.75rem 0.75rem 0 1rem;
 }
 
 .tutorial-header h2 {
-  font-size: 1.75rem;
+  font-size: 1.15rem;
   color: #ffffff;
   margin: 0;
 }
@@ -118,11 +120,11 @@ defineExpose({ showTutorial })
   background: none;
   border: none;
   color: #ffffff;
-  font-size: 2rem;
+  font-size: 1.6rem;
   cursor: pointer;
   padding: 0;
-  width: 32px;
-  height: 32px;
+  width: 28px;
+  height: 28px;
   display: flex;
   align-items: center;
   justify-content: center;
@@ -134,80 +136,78 @@ defineExpose({ showTutorial })
 }
 
 .tutorial-content {
-  padding: 2rem;
-  display: flex;
-  flex-direction: column;
-  gap: 2rem;
-}
-
-.tutorial-section {
-  display: flex;
-  flex-direction: column;
-  gap: 1rem;
-}
-
-.tutorial-text {
-  color: #ffffff;
-  font-size: 1.125rem;
-  line-height: 1.6;
-  margin: 0;
-}
-
-.tutorial-images {
-  display: flex;
-  flex-direction: row;
-  gap: 1rem;
-  justify-content: center;
-}
-
-.tutorial-image-container {
+  padding: 0.5rem 1rem 0;
   display: flex;
   flex-direction: column;
   gap: 0.75rem;
-  flex: 1;
-  max-width: 50%;
+  color: #e5e7eb;
+  font-size: 0.9rem;
+  line-height: 1.4;
 }
 
-.tutorial-image {
-  width: 100%;
-  height: auto;
-  border-radius: 8px;
-  border: 2px solid #333;
-}
-
-.image-caption {
-  color: #999;
-  font-size: 0.875rem;
-  font-style: italic;
+.tutorial-intro {
   margin: 0;
-  text-align: center;
+  color: #ffffff;
+}
+
+.tutorial-step {
+  display: flex;
+  gap: 0.75rem;
+  align-items: flex-start;
+}
+
+.tutorial-step img {
+  width: 42%;
+  max-width: 200px;
+  flex-shrink: 0;
+  border-radius: 8px;
+  border: 1px solid #333;
+}
+
+.tutorial-step ul {
+  margin: 0;
+  padding-left: 1rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.green {
+  color: #4caf50;
+}
+
+.yellow {
+  color: #ffe70d;
+}
+
+.orange {
+  color: #ff9800;
+}
+
+.red {
+  color: #ef4444;
 }
 
 .tutorial-footer {
-  padding: 1.5rem;
-  border-top: 2px solid #333;
+  padding: 1rem;
   display: flex;
   justify-content: center;
 }
 
 .start-button {
-  padding: 1rem 2rem;
+  padding: 0.6rem 2rem;
   background: #667eea;
   color: #ffffff;
   border: none;
   border-radius: 8px;
-  font-size: 1.125rem;
+  font-size: 1rem;
   font-weight: 600;
   cursor: pointer;
-  transition: all 0.2s ease;
+  transition: background 0.2s ease;
 }
 
 .start-button:hover {
   background: #764ba2;
-}
-
-.start-button:active {
-  transform: scale(0.98);
 }
 
 /* Transitions */
@@ -219,28 +219,5 @@ defineExpose({ showTutorial })
 .fade-enter-from,
 .fade-leave-to {
   opacity: 0;
-}
-
-/* Mobile responsive */
-@media (max-width: 768px) {
-  .tutorial-content {
-    padding: 1.5rem;
-  }
-
-  .tutorial-header h2 {
-    font-size: 1.5rem;
-  }
-
-  .tutorial-text {
-    font-size: 1rem;
-  }
-
-  .tutorial-images {
-    flex-direction: column;
-  }
-
-  .tutorial-image-container {
-    max-width: 100%;
-  }
 }
 </style>
