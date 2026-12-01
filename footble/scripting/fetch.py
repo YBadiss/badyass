@@ -7,10 +7,13 @@
 Reads Transfermarkt's own app API (tmapi-alpha.transfermarkt.technology) and
 writes a trimmed, diffable snapshot to snapshot/{players,clubs}.json.
 
+For each player it keeps the profile, the transfer history and, from the game log,
+the games and minutes played per club.
+
 Candidate players = everyone already in the snapshot (or, on a first run,
 everyone in ../public/players.json) + the current squads of every club in a
 top league. Inactive players (no transfer in the last INACTIVE_YEARS) keep
-their cached history unless --full is given.
+their cached history and appearances unless --full is given.
 
 Extra candidates (e.g. every past top-league player, once) can be added with
 --ids FILE (one Transfermarkt player id per line). Those are kept only if their
@@ -21,6 +24,7 @@ Usage: ./fetch.py [--full] [--ids FILE] [--workers N]
 """
 
 import argparse
+import gzip
 import json
 import sys
 import time
@@ -47,9 +51,13 @@ def get(path: str, retries: int = 6) -> dict:
     url = f"{API}/{path}"
     for attempt in range(retries):
         try:
-            req = urllib.request.Request(url, headers={"User-Agent": USER_AGENT, "Accept": "*/*"})
-            with urllib.request.urlopen(req, timeout=30) as resp:
-                body = json.load(resp)
+            headers = {"User-Agent": USER_AGENT, "Accept": "*/*", "Accept-Encoding": "gzip"}
+            req = urllib.request.Request(url, headers=headers)
+            with urllib.request.urlopen(req, timeout=60) as resp:
+                raw = resp.read()
+                if resp.headers.get("Content-Encoding") == "gzip":  # ~10x smaller game logs
+                    raw = gzip.decompress(raw)
+            body = json.loads(raw)
             if not body.get("success"):
                 raise RuntimeError(f"{url}: {body.get('message')}")
             return body["data"]
@@ -109,6 +117,28 @@ def trim_transfers(history: dict) -> list[dict]:
             }
         )
     return sorted(rows, key=lambda r: r["date"])
+
+
+def trim_appearances(perf: dict) -> dict:
+    """Games played and minutes per club (as listed, reserve sides separate), from the game log.
+
+    National-team games are skipped. game_seasons lists every season with at least one
+    logged game, so build.py can tell "never played for that club" from "no data that far back".
+    """
+    apps: dict[str, list[int]] = {}
+    seasons = set()
+    for g in perf["performance"]:
+        info = g["gameInformation"]
+        if info["isNationalGame"]:
+            continue
+        seasons.add(info["seasonId"])
+        stats = g["statistics"]
+        if stats["generalStatistics"]["participationState"] != "played":
+            continue
+        club = apps.setdefault(g["clubsInformation"]["club"]["clubId"], [0, 0])
+        club[0] += 1
+        club[1] += stats["playingTimeStatistics"]["playedMinutes"] or 0
+    return {"appearances": apps, "game_seasons": sorted(seasons)}
 
 
 def trim_club(c: dict) -> dict:
@@ -201,6 +231,29 @@ def main() -> None:
             if n % 100 == 0 or n == len(todo):
                 print(f"  {n}/{len(todo)}", end="\r")
                 dump("players", players)  # checkpoint so a crash keeps progress
+    print()
+    dump("players", players)
+
+    def needs_appearances(i: str) -> bool:
+        p = players[i]
+        if args.full or "appearances" not in p:
+            return True
+        if p.get("appearances_fetched", "") >= recent:
+            return False
+        return is_active(p) or i in squad_ids
+
+    todo = [i for i in ids if i in players and needs_appearances(i)]
+    print(f"Appearances: {len(todo)} to fetch, {len(ids) - len(todo)} cached")
+
+    def fetch_appearances(pid: str) -> tuple[str, dict]:
+        return pid, trim_appearances(get(f"player/{pid}/performance-game"))
+
+    with ThreadPoolExecutor(args.workers) as pool:
+        for n, (pid, apps) in enumerate(pool.map(fetch_appearances, todo), 1):
+            players[pid].update(apps, appearances_fetched=date.today().isoformat())
+            if n % 100 == 0 or n == len(todo):
+                print(f"  {n}/{len(todo)}", end="\r")
+                dump("players", players)
     print()
     dump("players", players)
 
