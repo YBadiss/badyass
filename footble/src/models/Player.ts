@@ -46,6 +46,10 @@ export default class Player {
       : null
   }
 
+  get bigImageUrl() {
+    return this.image ? `https://img.a.transfermarkt.technology/portrait/big/${this.image}` : null
+  }
+
   get transfermarktUrl() {
     return `https://www.transfermarkt.fr/${this.slug}/profil/spieler/${this.id}`
   }

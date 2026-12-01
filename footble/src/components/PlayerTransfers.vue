@@ -246,9 +246,9 @@ const getWatermarkPositions = () => {
 
 .copy-button {
   position: absolute;
-  top: 0.5rem;
-  right: 0.5rem;
-  padding: 0.5rem;
+  top: 0.35rem;
+  right: 0.35rem;
+  padding: 0.3rem;
   background: #667eea;
   color: #ffffff;
   border: none;
@@ -260,13 +260,13 @@ const getWatermarkPositions = () => {
   display: flex;
   align-items: center;
   justify-content: center;
-  width: 36px;
-  height: 36px;
+  width: 28px;
+  height: 28px;
 }
 
 .copy-button svg {
-  width: 20px;
-  height: 20px;
+  width: 16px;
+  height: 16px;
 }
 
 .copy-button:hover:not(.copied) {

@@ -3,6 +3,7 @@ import { ref } from 'vue'
 import PlayerTransfers from './PlayerTransfers.vue'
 import PlayerSearch from './PlayerSearch.vue'
 import PlayerGuesses from './PlayerGuesses.vue'
+import FaceReveal from './FaceReveal.vue'
 import GameState from '../models/GameState.ts'
 import Player from '../models/Player.ts'
 
@@ -38,11 +39,21 @@ const copyShareTextToClipboard = async () => {
 </script>
 
 <template>
-  <PlayerTransfers
-    ref="playerTransfersRef"
-    :player="props.gameState.player"
-    :main-url="props.mainUrl"
-  />
+  <div class="clues">
+    <PlayerTransfers
+      ref="playerTransfersRef"
+      class="clues-path"
+      :player="props.gameState.player"
+      :main-url="props.mainUrl"
+    />
+    <!-- Hidden once the game is over: the end screen shows the whole portrait. -->
+    <FaceReveal
+      v-if="!props.gameState.isGameOver"
+      :player="props.gameState.player"
+      :wrong-guesses="props.gameState.guessedPlayers.length - (props.gameState.isGameWon ? 1 : 0)"
+      :max-guesses="props.gameState.maxGuesses"
+    />
+  </div>
   <div class="game-section">
     <PlayerSearch
       :all-players="props.gameState.allPlayers"
@@ -62,6 +73,20 @@ const copyShareTextToClipboard = async () => {
 </template>
 
 <style scoped>
+.clues {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.5rem;
+  width: 100%;
+  max-width: 600px;
+  margin: 0 auto;
+}
+
+.clues-path {
+  flex: 1;
+  min-width: 0;
+}
+
 .game-section {
   background: #1a1a1a;
   border-radius: 12px;

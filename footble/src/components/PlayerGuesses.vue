@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { ref } from 'vue'
+import { computed, ref } from 'vue'
 import PlayerGuess from './PlayerGuess.vue'
 import Player from '../models/Player.ts'
 
@@ -11,7 +11,12 @@ interface Props {
   isGameOver: boolean
 }
 
-defineProps<Props>()
+const props = defineProps<Props>()
+
+// Latest guess first, keeping each guess's number
+const guessesNewestFirst = computed(() =>
+  props.guesses.map((guess, index) => ({ guess, index })).reverse()
+)
 
 const emit = defineEmits<{
   shareClicked: []
@@ -72,7 +77,7 @@ const shareClicked = () => {
     </div>
     <div class="guesses-list">
       <PlayerGuess
-        v-for="(guess, index) in guesses"
+        v-for="{ guess, index } in guessesNewestFirst"
         :key="`guess-${index}`"
         :index="index"
         :max-guesses="maxGuesses"
@@ -198,7 +203,7 @@ const shareClicked = () => {
 .guesses-list {
   display: flex;
   flex-direction: column;
-  gap: 0.5rem;
+  gap: 0.4rem;
   margin-bottom: 1rem;
 }
 
