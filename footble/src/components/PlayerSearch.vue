@@ -1,8 +1,9 @@
 <script setup lang="ts">
 import { t } from '../i18n.ts'
-import { computed, ref } from 'vue'
-import AutoComplete from 'primevue/autocomplete'
+import { ref } from 'vue'
+import AutoComplete, { type AutoCompleteCompleteEvent } from 'primevue/autocomplete'
 import Player from '../models/Player.ts'
+import { searchByName } from '../search.ts'
 
 interface Props {
   allPlayers: Array<Player> | null
@@ -15,53 +16,53 @@ const emit = defineEmits<{
   playerSelected: [player: Player]
 }>()
 
-const value = ref('')
+// The text typed, or the player object once one is picked from the list.
+const value = ref<string | Player>('')
+const suggestions = ref<Player[]>([])
 
-const availablePlayers = computed(() => {
-  if (!props.allPlayers) return null
-
-  const guessedIds = new Set(props.guessedPlayers?.map(p => p.id) || [])
-  return props.allPlayers.filter(player => !guessedIds.has(player.id))
-})
-
-const playerNames = computed(() => {
-  return availablePlayers.value?.map(player => player.name).sort()
-})
-
-const filteredPlayerNames = computed(() => {
-  if (playerNames.value && value.value.length > 0) {
-    return playerNames.value
-      .filter(name => name.toLowerCase().includes(value.value.toLowerCase()))
-      .slice(0, 10)
-  }
-  return []
-})
-
-const search = () => {
-  return filteredPlayerNames
+// PrimeVue opens the list when `suggestions` changes after a `complete` event, so the
+// list must be (re)assigned here, not derived from the typed text beforehand.
+const search = (event: AutoCompleteCompleteEvent) => {
+  const guessed = new Set(props.guessedPlayers?.map(p => p.id))
+  const available = (props.allPlayers ?? []).filter(p => !guessed.has(p.id))
+  suggestions.value = searchByName(available, event.query)
 }
 
-const handleSelect = () => {
-  // Find the selected player by name
-  const selectedPlayer = availablePlayers.value?.find(player => player.name === value.value)
-  if (selectedPlayer) {
-    emit('playerSelected', selectedPlayer)
-    // Clear the input after selection
-    value.value = ''
-  }
+const handleSelect = (event: { value: Player }) => {
+  emit('playerSelected', event.value)
+  value.value = ''
+  suggestions.value = []
 }
+
+const birthYear = (player: Player) => player.date_of_birth?.slice(0, 4)
 </script>
 
 <template>
   <div v-if="!isGameOver" class="search-container">
     <AutoComplete
       v-model="value"
-      :suggestions="filteredPlayerNames"
+      :suggestions="suggestions"
+      option-label="name"
+      :delay="0"
       :placeholder="t('guessPlaceholder')"
       class="search-input"
       @complete="search"
-      @item-select="handleSelect"
-    />
+      @option-select="handleSelect"
+    >
+      <template #option="{ option }">
+        <div class="option">
+          <span class="option-name">{{ option.name }}</span>
+          <span class="option-flags">
+            <span
+              v-for="c in option.citizenship"
+              :key="c.alpha2"
+              :class="`fi fi-${c.alpha2.toLowerCase()}`"
+            ></span>
+          </span>
+          <span class="option-detail">{{ birthYear(option) }}</span>
+        </div>
+      </template>
+    </AutoComplete>
   </div>
 </template>
 
@@ -107,71 +108,75 @@ const handleSelect = () => {
 </style>
 
 <style>
-/* Global styles for dropdown - must be unscoped to work with portal */
-.p-autocomplete-panel {
-  background: #ffffff !important;
-  border: 2px solid #667eea !important;
-  border-radius: 8px !important;
-  margin-top: 0.25rem !important;
-  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.5) !important;
+/* Dropdown list (PrimeVue 4 renders it in <body>, so these styles are global and also
+   apply to the Club/Player challenge searches). Rows are tall enough to tap on a phone.
+   PrimeVue injects its own unthemed base styles after ours: "body" outranks them. */
+body .p-autocomplete-overlay {
+  background: #ffffff;
+  border: 2px solid #667eea;
+  border-radius: 8px;
+  margin-top: 0.25rem;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.5);
+  overflow: hidden;
 }
 
-.p-autocomplete-list {
-  padding: 0.25rem !important;
-  background: #ffffff !important;
-  color: #000000 !important;
+body .p-autocomplete-list-container {
+  max-height: min(50vh, 22rem);
+  overflow-y: auto;
 }
 
-.p-autocomplete-item {
-  padding: 0.5rem 0.75rem !important;
-  color: #000000 !important;
-  background: #ffffff !important;
-  cursor: pointer !important;
-  border-radius: 4px !important;
-  transition: background 0.2s ease !important;
-  font-size: 1rem !important;
-  margin: 0.1rem 0 !important;
-  font-family:
-    -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif !important;
+body .p-autocomplete-list {
+  list-style: none;
+  margin: 0;
+  padding: 0.25rem;
 }
 
-.p-autocomplete-item * {
-  color: #000000 !important;
+body .p-autocomplete-option {
+  padding: 0.6rem 0.75rem;
+  min-height: 2.75rem;
+  display: flex;
+  align-items: center;
+  border-radius: 6px;
+  color: #000000;
+  cursor: pointer;
+  font-size: 1rem;
 }
 
-.p-autocomplete-item:hover {
-  background: #e8ecff !important;
-  color: #000000 !important;
+body .p-autocomplete-option:hover,
+body .p-autocomplete-option.p-focus {
+  background: #e8ecff;
 }
 
-.p-autocomplete-item:hover * {
-  color: #000000 !important;
+body .p-autocomplete-option .option {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  width: 100%;
 }
 
-.p-autocomplete-item.p-focus {
-  background: #d4dcff !important;
-  color: #000000 !important;
-  outline: none !important;
+body .option-name {
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
 }
 
-.p-autocomplete-item.p-focus * {
-  color: #000000 !important;
+body .option-flags {
+  display: flex;
+  gap: 0.2rem;
+  font-size: 0.8rem;
 }
 
-.p-autocomplete-item.p-highlight {
-  background: #667eea !important;
-  color: #ffffff !important;
+body .option-detail {
+  color: #6b7280;
+  font-size: 0.8rem;
 }
 
-.p-autocomplete-item.p-highlight * {
-  color: #ffffff !important;
-}
-
-.p-autocomplete-empty-message {
-  padding: 1rem !important;
-  color: #666 !important;
-  background: #ffffff !important;
-  text-align: center !important;
-  font-style: italic !important;
+body .p-autocomplete-empty-message {
+  padding: 0.75rem;
+  color: #666666;
+  text-align: center;
+  font-style: italic;
 }
 </style>

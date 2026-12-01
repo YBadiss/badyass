@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import type { ChallengeOption } from './CustomChallenge.vue'
 import { t } from '../i18n.ts'
 import { ref } from 'vue'
 import Menu, { type ChallengeKind } from './Menu.vue'
@@ -6,8 +7,8 @@ import type Club from '../models/Club'
 
 const props = defineProps<{
   club?: Club | null
-  clubMapping: Record<string, string> | null
-  playerMapping: Record<string, string> | null
+  clubOptions: ChallengeOption[]
+  playerOptions: ChallengeOption[]
 }>()
 
 const emit = defineEmits<{
@@ -43,8 +44,8 @@ const openChallenge = ref<ChallengeKind | null>(null)
       <Menu
         v-if="openChallenge"
         :kind="openChallenge"
-        :club-mapping="props.clubMapping"
-        :player-mapping="props.playerMapping"
+        :club-options="props.clubOptions"
+        :player-options="props.playerOptions"
         @close="openChallenge = null"
       />
     </Transition>
