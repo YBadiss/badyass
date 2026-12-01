@@ -68,7 +68,7 @@ const clubDisplay = computed(() => {
       <div class="guess-header">
         {{ index !== null ? `${index + 1}/${maxGuesses}` : '' }}
         <a
-          :href="`https://www.transfermarkt.fr/${guess.slug}/profil/spieler/${guess.id}`"
+          :href="guess.transfermarktUrl"
           target="_blank"
           rel="noopener noreferrer"
           class="guess-name"

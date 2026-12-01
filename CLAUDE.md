@@ -22,7 +22,7 @@ Run commands from inside the project folder. All Node projects use Node 24 and `
 - **home**, **swedishfind**, **fivefind**, **footble**: `npm run dev`, `npm run build`, `npm run lint`, `npm run format`, `npm run deploy`
 - **swedishfind** crawlers: `npm run crawlLocations`, `npm run crawlClasses` (they write to `public/*.json`)
 - **facet**: `npm start` (dev server on :8080), `npm run build`, `npm run deploy`
-- **footble/scripting**: Python pipeline managed with `uv`; scripts `00_…` → `06_…` run in order and produce `footble/public/*.json`. See `footble/scripting/README.md`.
+- **footble/scripting**: `./fetch.py` (Transfermarkt API → `snapshot/`, run from a home connection) then `./build.py` (→ `footble/public/*.json`). Python ≥ 3.12, standard library only. See `footble/scripting/README.md`.
 
 In CI, `npm run deploy` is the only deploy path. Avoid running it locally unless asked, because it pushes straight to production.
 
@@ -65,7 +65,8 @@ In CI, `npm run deploy` is the only deploy path. Avoid running it locally unless
 - The API is documented in `docs/lefive-api.md`, with a reference Python CLI (`docs/lefive_slots.py`) and an example response (`docs/examples/`). Remember: `startingDate` is local time mislabelled `+00:00`, so always use `startingDateZuluTime`.
 
 ### footble
-- The game reads static JSON (`public/clubs.json`, `players.json`, `top_players.json`) produced by the Python pipeline in `scripting/`.
+- The game reads static JSON (`public/clubs.json`, `players.json`, `top_players.json`) produced by the Python pipeline in `scripting/`. Data comes from Transfermarkt's unofficial app API (`tmapi-alpha.transfermarkt.technology`); the trimmed `scripting/snapshot/` is committed and is the source of truth. There's no scheduled refresh: Transfermarkt blocks datacenter IPs, so refresh by hand.
+- The daily player is `topPlayers[floor(rand(day) * topPlayers.length)]`, so any change to `top_players.json` changes the day's puzzle (including today's) for everyone.
 - It has its own nginx vhost in `footble/config/nginx-config`, deployed by `deploy-footble-config.yml`.
 
 ## Deployment
