@@ -68,7 +68,7 @@ const handleSelect = () => {
 .search-container {
   width: 100%;
   max-width: 600px;
-  padding: 1rem;
+  padding: 0.4rem;
   margin: 0 auto;
   display: flex;
   justify-content: center;
@@ -85,8 +85,8 @@ const handleSelect = () => {
 
 :deep(.p-autocomplete-input) {
   width: 100%;
-  padding: 1rem;
-  font-size: 1.125rem;
+  padding: 0.55rem 0.75rem;
+  font-size: 1rem; /* below 16px, iOS zooms in on focus */
   border: 2px solid #667eea;
   border-radius: 8px;
   background: #ffffff !important;
@@ -111,25 +111,25 @@ const handleSelect = () => {
   background: #ffffff !important;
   border: 2px solid #667eea !important;
   border-radius: 8px !important;
-  margin-top: 0.5rem !important;
+  margin-top: 0.25rem !important;
   box-shadow: 0 8px 24px rgba(0, 0, 0, 0.5) !important;
 }
 
 .p-autocomplete-list {
-  padding: 0.5rem !important;
+  padding: 0.25rem !important;
   background: #ffffff !important;
   color: #000000 !important;
 }
 
 .p-autocomplete-item {
-  padding: 0.75rem 1rem !important;
+  padding: 0.5rem 0.75rem !important;
   color: #000000 !important;
   background: #ffffff !important;
   cursor: pointer !important;
   border-radius: 4px !important;
   transition: background 0.2s ease !important;
   font-size: 1rem !important;
-  margin: 0.25rem 0 !important;
+  margin: 0.1rem 0 !important;
   font-family:
     -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif !important;
 }

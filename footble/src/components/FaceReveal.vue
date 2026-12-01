@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { computed } from 'vue'
+import { computed, ref } from 'vue'
 import Player from '../models/Player.ts'
 import { mulberry32 } from '../random.ts'
 import { FACE_COLUMNS, FACE_ROWS, FACE_REVEAL_AT_LAST_GUESS } from '../constants.ts'
@@ -8,9 +8,25 @@ interface Props {
   player: Player | null
   wrongGuesses: number
   maxGuesses: number
+  isGameOver: boolean
+  isGameWon: boolean
 }
 
 const props = defineProps<Props>()
+
+const emit = defineEmits<{
+  shareClicked: []
+}>()
+
+const isCopied = ref(false)
+
+const shareClicked = () => {
+  emit('shareClicked')
+  isCopied.value = true
+  setTimeout(() => {
+    isCopied.value = false
+  }, 2000)
+}
 
 const TILES = FACE_COLUMNS * FACE_ROWS
 
@@ -32,8 +48,10 @@ const revealOrder = computed(() => {
     .map(t => t.i)
 })
 
-// Nothing before the first guess, FACE_REVEAL_AT_LAST_GUESS of the tiles before the last one.
+// Nothing before the first guess, FACE_REVEAL_AT_LAST_GUESS of the tiles before the last one,
+// everything once the game is over.
 const revealedCount = computed(() => {
+  if (props.isGameOver) return TILES
   const steps = Math.max(1, props.maxGuesses - 1)
   const fraction = (FACE_REVEAL_AT_LAST_GUESS * Math.min(props.wrongGuesses, steps)) / steps
   return Math.round(TILES * fraction)
@@ -44,13 +62,38 @@ const revealed = computed(() => new Set(revealOrder.value.slice(0, revealedCount
 
 <template>
   <div v-if="player?.bigImageUrl" class="face-reveal">
-    <div class="face">
-      <img :src="player.bigImageUrl" alt="" draggable="false" />
+    <component
+      :is="isGameOver ? 'a' : 'div'"
+      class="face"
+      :class="{ won: isGameOver && isGameWon, lost: isGameOver && !isGameWon }"
+      v-bind="
+        isGameOver
+          ? { href: player.transfermarktUrl, target: '_blank', rel: 'noopener noreferrer' }
+          : {}
+      "
+    >
+      <img :src="player.bigImageUrl" :alt="isGameOver ? player.name : ''" draggable="false" />
       <div class="tiles" :style="{ gridTemplateColumns: `repeat(${FACE_COLUMNS}, 1fr)` }">
         <div v-for="i in TILES" :key="i" class="tile" :class="{ open: revealed.has(i - 1) }" />
       </div>
-    </div>
-    <div class="caption">
+      <div v-if="isGameOver" class="game-status" :class="isGameWon ? 'won' : 'lost'">
+        {{ isGameWon ? 'You won! 🎉' : 'Game over' }}
+      </div>
+    </component>
+    <template v-if="isGameOver">
+      <a
+        class="answer-name"
+        :href="player.transfermarktUrl"
+        target="_blank"
+        rel="noopener noreferrer"
+      >
+        {{ player.name }}
+      </a>
+      <button class="share-button" :class="{ copied: isCopied }" @click="shareClicked">
+        {{ isCopied ? 'Copied!' : 'Share' }}
+      </button>
+    </template>
+    <div v-else class="caption">
       {{
         wrongGuesses === 0
           ? 'Wrong guesses reveal the face'
@@ -80,6 +123,19 @@ const revealed = computed(() => new Set(revealOrder.value.slice(0, revealedCount
   background: #262626;
 }
 
+.face {
+  display: block;
+  transition: border-color 0.3s ease;
+}
+
+.face.won {
+  border-color: #4caf50;
+}
+
+.face.lost {
+  border-color: #ef4444;
+}
+
 .face img {
   position: absolute;
   inset: 0;
@@ -103,6 +159,60 @@ const revealed = computed(() => new Set(revealOrder.value.slice(0, revealedCount
 
 .tile.open {
   opacity: 0;
+}
+
+.answer-name {
+  font-size: 0.8rem;
+  font-weight: 600;
+  line-height: 1.2;
+  text-align: center;
+  color: #ffffff;
+  text-decoration: none;
+}
+
+.answer-name:hover {
+  color: #a5b4fc;
+}
+
+.game-status {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+}
+
+.game-status,
+.share-button {
+  width: 100%;
+  padding: 0.3rem 0;
+  border-radius: 6px;
+  font-size: 0.75rem;
+  font-weight: 600;
+  text-align: center;
+  color: #ffffff;
+}
+
+.game-status.won {
+  background: rgba(76, 175, 80, 0.92);
+  border-radius: 0;
+}
+
+.game-status.lost {
+  background: rgba(239, 68, 68, 0.92);
+  border-radius: 0;
+}
+
+.share-button {
+  background: #667eea;
+  border: none;
+  cursor: pointer;
+  font-family: inherit;
+  transition: background 0.2s ease;
+}
+
+.share-button:hover,
+.share-button.copied {
+  background: #764ba2;
 }
 
 .caption {
