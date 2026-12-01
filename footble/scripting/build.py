@@ -12,6 +12,7 @@ Outputs: ../public/{players,top_players,clubs}.json
 
 import json
 from collections import defaultdict
+from datetime import date
 from pathlib import Path
 
 from common import TOP_LEAGUES
@@ -23,10 +24,11 @@ PUBLIC = ROOT.parent / "public"
 # at a move, and the fee paid at a move. Fees go back much further than market values
 # (Transfermarkt only has market values from ~2004), so they stand in for older careers.
 
-# Guessable players (players.json), which is also the pool for club challenges:
-MIN_MOVES = 2
-MIN_TOP_LEAGUE_MOVES = 1
+# Guessable players (players.json): anyone well known enough to be typed in as a guess.
 MIN_VALUE = 2_000_000
+# Answers for club challenges (clubs.json) also need a path worth guessing:
+CLUB_MIN_MOVES = 2
+CLUB_MIN_TOP_LEAGUE_MOVES = 1
 # Daily players (top_players.json): well-known, well-travelled, mostly in top leagues.
 DAILY_MIN_MOVES = 4
 DAILY_MIN_TOP_LEAGUE_RATE = 0.75
@@ -36,6 +38,11 @@ DAILY_CAREER_START = "1998-01-01"
 # Careers that started before market values existed qualify on transfer fee instead.
 DAILY_OLD_CAREER_BEFORE = "2005-01-01"
 DAILY_OLD_CAREER_MIN_FEE = 15_000_000
+
+# A club stays in a player's path only if they played at least this many games for its
+# first team (reserve and youth sides do not count). Players on loan from a club they
+# never played for (e.g. Kubo at Real Madrid) lose that club.
+MIN_FIRST_TEAM_GAMES = 1
 
 # Kept from the original data source so similarity scoring does not change.
 POSITION_GROUPS = {"GOALKEEPER": "Defense", "DEFENDER": "Defense", "MIDFIELDER": "Midfield", "FORWARD": "Attack"}
@@ -90,6 +97,46 @@ def main() -> None:
             path.append(dst)
         return path, moves
 
+    def drop_unplayed_clubs(p: dict, path: list[str], moves: list[dict]) -> tuple[list[str], list[dict]]:
+        """Remove clubs the player never played a first-team game for, then re-merge the path.
+
+        A club is only dropped when the game log covers the player's time there: game logs
+        thin out further back, and a club without data is kept rather than guessed away.
+        """
+        if "appearances" not in p:
+            return path, moves
+        seasons = set(p["game_seasons"])
+        # (club, arrival year, departure year) for every stint along the path
+        today = date.today().isoformat()
+        stints = []
+        for i, club in enumerate(path):
+            arrival = moves[i - 1]["date"] if i else None
+            departure = moves[i]["date"] if i < len(moves) else today
+            stints.append((club, int(arrival[:4]) if arrival else None, int(departure[:4])))
+
+        def covered(arrival: int | None, departure: int) -> bool:
+            # a season id is the year it starts in: 2020 is 2020/21
+            return any(s <= departure and (arrival is None or s >= arrival - 1) for s in seasons)
+
+        played = {c: games for c, (games, _) in p["appearances"].items()}
+        unplayed = {
+            club
+            for club in path
+            if played.get(club, 0) < MIN_FIRST_TEAM_GAMES
+            and all(covered(a, d) for c, a, d in stints if c == club)
+        }
+        if not unplayed:
+            return path, moves
+        # Rebuild: keep the move *into* each remaining club, merging consecutive duplicates.
+        kept: list[tuple[str, dict | None]] = []
+        for i, club in enumerate(path):
+            if club in unplayed or (kept and kept[-1][0] == club):
+                continue
+            kept.append((club, moves[i - 1] if i else None))
+        new_path = [c for c, _ in kept]
+        new_moves = [m for _, m in kept[1:] if m is not None]
+        return new_path, new_moves
+
     unknown_countries = defaultdict(int)
 
     def citizenship(p: dict) -> list[dict]:
@@ -104,15 +151,22 @@ def main() -> None:
 
     public, daily = [], []
     club_players = defaultdict(list)
+    stats = defaultdict(int)
     for p in players:
-        path, moves = career(p)
-        if not moves:
+        path, all_moves = career(p)
+        if not all_moves:
             continue
+        # Fame and era come from the whole career; the path and move counts only from clubs
+        # the player actually played for.
+        peak = max(p["highest_market_value"], *(m["market_value"] for m in all_moves))
+        fee = max(m["fee"] for m in all_moves)
+        start = all_moves[0]["date"]
+        full_path = path
+        path, moves = drop_unplayed_clubs(p, path, all_moves)
         top_league = sum(m["to"] in top_league_clubs for m in moves)
         distinct_top_clubs = len({m["to"] for m in moves if m["to"] in top_clubs})
-        peak = max(p["highest_market_value"], *(m["market_value"] for m in moves))
-        fee = max(m["fee"] for m in moves)
-        if len(moves) < MIN_MOVES or top_league < MIN_TOP_LEAGUE_MOVES or max(peak, fee) < MIN_VALUE:
+        # Guessable: played for a top-league club at some point, however few moves.
+        if not any(c in top_league_clubs for c in path) or max(peak, fee) < MIN_VALUE:
             continue
         if p["portrait"] in ("", "default.jpg"):  # the end screen shows the answer's portrait
             continue
@@ -128,10 +182,14 @@ def main() -> None:
             "club_ids": path,
         }
         public.append(row)
-        for club_id in dict.fromkeys(path):
-            club_players[club_id].append(p["id"])
+        if path != full_path:
+            stats["guessable paths shortened"] += 1
+            stats["clubs dropped"] += len(set(full_path) - set(path))
+        if len(moves) >= CLUB_MIN_MOVES and top_league >= CLUB_MIN_TOP_LEAGUE_MOVES:
+            stats["club challenge answers"] += 1
+            for club_id in dict.fromkeys(path):
+                club_players[club_id].append(p["id"])
 
-        start = moves[0]["date"]
         if (
             len(moves) >= DAILY_MIN_MOVES
             and top_league / len(moves) >= DAILY_MIN_TOP_LEAGUE_RATE
@@ -144,7 +202,7 @@ def main() -> None:
         ):
             daily.append(row)
 
-    # Clubs offered for "club challenges": every top-league club with a guessable player.
+    # Clubs offered for "club challenges": every top-league club with at least one answer.
     club_rows = [
         {"id": cid, "name": clubs[cid]["name"].split("(")[0].strip(), "players": club_players[cid]}
         for cid in sorted(top_league_clubs, key=int)
@@ -155,6 +213,8 @@ def main() -> None:
     write("players.json", public)
     write("top_players.json", daily)
     write("clubs.json", club_rows)
+    for k, v in stats.items():
+        print(f"  {k}: {v}")
     if unknown_countries:
         print(f"Unmapped nationality ids (add them to seed/countries.json): {dict(unknown_countries)}")
 
