@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import { t } from '../i18n.ts'
 import { computed, ref } from 'vue'
 import Player from '../models/Player.ts'
 import { getClubLogoUrl } from '../models/Club.ts'
@@ -224,7 +225,7 @@ const getWatermarkPositions = () => {
       </div>
     </div>
 
-    <div v-else class="loading">Loading...</div>
+    <div v-else class="loading">{{ t('loading') }}</div>
   </div>
 </template>
 

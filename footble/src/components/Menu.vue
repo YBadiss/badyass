@@ -1,5 +1,6 @@
 <script setup lang="ts">
 import CustomChallenge from './CustomChallenge.vue'
+import { t, type MessageKey } from '../i18n.ts'
 
 export type ChallengeKind = 'club' | 'player'
 
@@ -17,18 +18,18 @@ const emit = defineEmits<{
 
 const CHALLENGES: Record<
   ChallengeKind,
-  { title: string; description: string; placeholder: string; action: 'play' | 'share' }
+  { title: MessageKey; description: MessageKey; placeholder: MessageKey; action: 'play' | 'share' }
 > = {
   club: {
-    title: 'Club Challenge',
-    description: 'Club fan? Guess players from your club only.',
-    placeholder: 'Search for a club...',
+    title: 'clubChallengeTitle',
+    description: 'clubChallengeDescription',
+    placeholder: 'clubSearch',
     action: 'play'
   },
   player: {
-    title: 'Player Challenge',
-    description: 'Pick any player and send the puzzle to a friend.',
-    placeholder: 'Search for a player...',
+    title: 'playerChallengeTitle',
+    description: 'playerChallengeDescription',
+    placeholder: 'playerSearch',
     action: 'share'
   }
 }
@@ -38,15 +39,17 @@ const CHALLENGES: Record<
   <div class="menu-overlay" @click="emit('close')">
     <div class="menu-popup" @click.stop>
       <div class="menu-header">
-        <h2>{{ CHALLENGES[kind].title }}</h2>
-        <button class="close-button" aria-label="Close" @click="emit('close')">&times;</button>
+        <h2>{{ t(CHALLENGES[kind].title) }}</h2>
+        <button class="close-button" :aria-label="t('close')" @click="emit('close')">
+          &times;
+        </button>
       </div>
       <div class="menu-content">
         <CustomChallenge
           :mapping="kind === 'club' ? props.clubMapping : props.playerMapping"
           :url-param="kind"
-          :description="CHALLENGES[kind].description"
-          :placeholder="CHALLENGES[kind].placeholder"
+          :description="t(CHALLENGES[kind].description)"
+          :placeholder="t(CHALLENGES[kind].placeholder)"
           :action="CHALLENGES[kind].action"
         />
       </div>

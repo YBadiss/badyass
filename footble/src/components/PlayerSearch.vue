@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import { t } from '../i18n.ts'
 import { computed, ref } from 'vue'
 import AutoComplete from 'primevue/autocomplete'
 import Player from '../models/Player.ts'
@@ -56,7 +57,7 @@ const handleSelect = () => {
     <AutoComplete
       v-model="value"
       :suggestions="filteredPlayerNames"
-      :placeholder="'Guess the player...'"
+      :placeholder="t('guessPlaceholder')"
       class="search-input"
       @complete="search"
       @item-select="handleSelect"

@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import { t } from '../i18n.ts'
 import { computed, ref } from 'vue'
 import AutoComplete from 'primevue/autocomplete'
 
@@ -67,7 +68,7 @@ const shareChallenge = async () => {
   const url = challengeUrl()
   if (!url) return
   // Never put the player's name in the message: it is the answer.
-  const text = 'Can you guess this player? ⚽'
+  const text = t('shareChallengeText')
   if (navigator.share) {
     try {
       await navigator.share({ title: 'Footble', text, url })
@@ -112,10 +113,10 @@ const shareChallenge = async () => {
         :disabled="!selectedValue"
         @click="shareChallenge"
       >
-        {{ isCopied ? 'Copied!' : 'Share' }}
+        {{ isCopied ? t('copied') : t('share') }}
       </button>
       <button v-else class="challenge-button" :disabled="!selectedValue" @click="openChallenge">
-        Play
+        {{ t('play') }}
       </button>
     </div>
   </div>
@@ -177,7 +178,7 @@ const shareChallenge = async () => {
 
 .challenge-button {
   padding: 0 1rem;
-  min-width: 6rem; /* same width for "Share", "Copied!" and "Play" */
+  min-width: 7rem; /* same width whatever the label ("Share", "Copied!"…) */
   white-space: nowrap;
   background: #667eea;
   color: #ffffff;

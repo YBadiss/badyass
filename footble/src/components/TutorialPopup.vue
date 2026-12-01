@@ -1,6 +1,7 @@
 <script setup lang="ts">
 import { ref, onMounted } from 'vue'
 import Storage from '../models/Storage.ts'
+import { t, locale, setLocale, LOCALES, type Locale } from '../i18n.ts'
 
 interface Props {
   storage: Storage
@@ -40,40 +41,45 @@ defineExpose({ showTutorial })
     <div v-if="isVisible" class="tutorial-overlay" @click="closeTutorial">
       <div class="tutorial-popup" @click.stop>
         <div class="tutorial-header">
-          <h2>How to play</h2>
-          <button class="close-button" aria-label="Close" @click="closeTutorial">&times;</button>
+          <h2>{{ t('howToPlay') }}</h2>
+          <select
+            class="language-select"
+            :aria-label="t('language')"
+            :value="locale"
+            @change="setLocale(($event.target as HTMLSelectElement).value as Locale)"
+          >
+            <option v-for="(name, code) in LOCALES" :key="code" :value="code">{{ name }}</option>
+          </select>
+          <button class="close-button" :aria-label="t('close')" @click="closeTutorial">
+            &times;
+          </button>
         </div>
 
+        <!-- The messages are our own static strings, with a little markup (<b>, colours). -->
+        <!-- eslint-disable vue/no-v-html -->
         <div class="tutorial-content">
-          <p class="tutorial-intro">Guess the player of the day from the clubs they played for.</p>
+          <p class="tutorial-intro">{{ t('tutorialIntro') }}</p>
 
           <div class="tutorial-step">
-            <img src="/tuto-guess.png" alt="Two guesses compared with the answer" />
+            <img src="/tuto-guess.png" :alt="t('tutorialGuessAlt')" />
             <ul>
-              <li>
-                Each guess is compared on <b>position</b>, <b>nationality</b>, <b>age</b> and
-                <b>clubs</b>: <span class="green">green</span> is a match,
-                <span class="yellow">yellow</span> and <span class="orange">orange</span> are close,
-                <span class="red">red</span> is far.
-              </li>
-              <li>Each wrong guess reveals more of the player's face.</li>
+              <li v-html="t('tutorialCompare')"></li>
+              <li>{{ t('tutorialFace') }}</li>
             </ul>
           </div>
 
           <div class="tutorial-step">
-            <img src="/tuto-win.png" alt="The answer found on the third guess" />
+            <img src="/tuto-win.png" :alt="t('tutorialWinAlt')" />
             <ul>
-              <li>You have <b>6 guesses</b>. A new player every day, then share your result.</li>
-              <li>
-                Use <b>Club</b> for players from your club, <b>Player</b> to send a friend any
-                player.
-              </li>
+              <li v-html="t('tutorialRules')"></li>
+              <li v-html="t('tutorialButtons')"></li>
             </ul>
           </div>
         </div>
+        <!-- eslint-enable vue/no-v-html -->
 
         <div class="tutorial-footer">
-          <button class="start-button" @click="closeTutorial">Let's play!</button>
+          <button class="start-button" @click="closeTutorial">{{ t('tutorialStart') }}</button>
         </div>
       </div>
     </div>
@@ -114,6 +120,19 @@ defineExpose({ showTutorial })
   font-size: 1.15rem;
   color: #ffffff;
   margin: 0;
+  flex: 1;
+}
+
+.language-select {
+  margin-right: 0.5rem;
+  padding: 0.2rem 0.4rem;
+  border: 2px solid #667eea;
+  border-radius: 999px;
+  background: #1a1a1a;
+  color: #ffffff;
+  font-family: inherit;
+  font-size: 0.85rem;
+  cursor: pointer;
 }
 
 .close-button {
@@ -172,19 +191,19 @@ defineExpose({ showTutorial })
   gap: 0.5rem;
 }
 
-.green {
+:deep(.green) {
   color: #4caf50;
 }
 
-.yellow {
+:deep(.yellow) {
   color: #ffe70d;
 }
 
-.orange {
+:deep(.orange) {
   color: #ff9800;
 }
 
-.red {
+:deep(.red) {
   color: #ef4444;
 }
 

@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import { t } from '../i18n.ts'
 import { computed, ref } from 'vue'
 import Player from '../models/Player.ts'
 import { mulberry32 } from '../random.ts'
@@ -77,7 +78,7 @@ const revealed = computed(() => new Set(revealOrder.value.slice(0, revealedCount
         <div v-for="i in TILES" :key="i" class="tile" :class="{ open: revealed.has(i - 1) }" />
       </div>
       <div v-if="isGameOver" class="game-status" :class="isGameWon ? 'won' : 'lost'">
-        {{ isGameWon ? 'You won! 🎉' : 'Game over' }}
+        {{ isGameWon ? t('won') : t('lost') }}
       </div>
     </component>
     <template v-if="isGameOver">
@@ -90,14 +91,14 @@ const revealed = computed(() => new Set(revealOrder.value.slice(0, revealedCount
         {{ player.name }}
       </a>
       <button class="share-button" :class="{ copied: isCopied }" @click="shareClicked">
-        {{ isCopied ? 'Copied!' : 'Share' }}
+        {{ isCopied ? t('copied') : t('share') }}
       </button>
     </template>
     <div v-else class="caption">
       {{
         wrongGuesses === 0
-          ? 'Wrong guesses reveal the face'
-          : `${Math.round((100 * revealedCount) / TILES)}% revealed`
+          ? t('faceHint')
+          : t('faceRevealed', { n: Math.round((100 * revealedCount) / TILES) })
       }}
     </div>
   </div>
