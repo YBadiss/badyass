@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import { t, countryName } from '../i18n.ts'
 import { computed } from 'vue'
 import Player from '../models/Player.ts'
 
@@ -39,7 +40,7 @@ const overallSimilarity = computed(() => {
 
 // Display values
 const positionDisplay = computed(() => {
-  return props.guess.position.short_name || props.guess.position.group || 'Unknown'
+  return props.guess.position.short_name || props.guess.position.group || t('unknown')
 })
 
 // Get target player citizenship alpha2 codes
@@ -54,12 +55,12 @@ const isCitizenshipMatch = (alpha2: string): boolean => {
 }
 
 const ageDisplay = computed(() => {
-  return `${props.guess.age} y/o`
+  return t('age', { n: props.guess.age })
 })
 
 const clubDisplay = computed(() => {
   const total = props.targetPlayer!.uniqueClubIds.length
-  return `${Math.round(clubSimilarity.value * total)}/${total} clubs`
+  return t('clubs', { n: Math.round(clubSimilarity.value * total), total })
 })
 </script>
 
@@ -67,7 +68,7 @@ const clubDisplay = computed(() => {
   <div class="guess-item" :class="props.guess.getSimilarityColor(overallSimilarity)">
     <div class="guess-content">
       <div class="guess-header">
-        {{ index !== null ? `${index + 1}/${maxGuesses}` : 'Answer' }}
+        {{ index !== null ? `${index + 1}/${maxGuesses}` : t('answer') }}
         <a
           :href="guess.transfermarktUrl"
           target="_blank"
@@ -94,7 +95,7 @@ const clubDisplay = computed(() => {
           >
             <span
               :class="`fi fi-${citizenship.alpha2.toLowerCase()}`"
-              :title="citizenship.country"
+              :title="countryName(citizenship.alpha2, citizenship.country)"
             ></span>
           </div>
         </div>
@@ -178,12 +179,12 @@ const clubDisplay = computed(() => {
 
 .characteristics {
   display: flex;
-  gap: 0.35rem;
+  gap: 0.3rem;
   flex-wrap: wrap;
 }
 
 .characteristic {
-  padding: 0.2rem 0.5rem;
+  padding: 0.2rem 0.4rem;
   border-radius: 6px;
   display: flex;
   gap: 0.5rem;
@@ -225,9 +226,9 @@ const clubDisplay = computed(() => {
 
 .citizenship-flags {
   display: flex;
-  gap: 0.25rem;
+  gap: 0.2rem;
   align-items: center;
-  padding: 0.1rem 0.3rem;
+  padding: 0.1rem 0.25rem;
   border-radius: 6px;
   border: 2px solid;
 }

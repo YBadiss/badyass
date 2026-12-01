@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import { t } from '../i18n.ts'
 import { ref } from 'vue'
 import Menu, { type ChallengeKind } from './Menu.vue'
 import type Club from '../models/Club'
@@ -18,7 +19,7 @@ const openChallenge = ref<ChallengeKind | null>(null)
 
 <template>
   <header class="app-header">
-    <a class="logo-title" href="./" title="Today's player">
+    <a class="logo-title" href="./" :title="t('dailyPlayer')">
       <img v-if="club" :src="club.logoUrl" :alt="club.name" class="club-logo" />
       <h1 :class="{ 'with-club': club }">
         <span>F</span>
@@ -27,9 +28,13 @@ const openChallenge = ref<ChallengeKind | null>(null)
       </h1>
     </a>
     <nav class="header-actions">
-      <button class="header-button" @click="openChallenge = 'club'">Club</button>
-      <button class="header-button" @click="openChallenge = 'player'">Player</button>
-      <button class="header-button help" aria-label="How to play" @click="emit('showTutorial')">
+      <button class="header-button" @click="openChallenge = 'club'">
+        {{ t('club') }}
+      </button>
+      <button class="header-button" @click="openChallenge = 'player'">
+        {{ t('player') }}
+      </button>
+      <button class="header-button help" :aria-label="t('howToPlay')" @click="emit('showTutorial')">
         ?
       </button>
     </nav>
@@ -68,14 +73,15 @@ const openChallenge = ref<ChallengeKind | null>(null)
 h1 {
   display: flex;
   align-items: center;
-  font-size: 2.25rem;
+  /* shrinks on narrow phones so translated buttons ("Oyuncu", "Jugador") still fit */
+  font-size: clamp(1.7rem, 8.5vw, 2.25rem);
   font-weight: 700;
   color: #667eea;
 }
 
 /* make room for the club logo on narrow phones */
 h1.with-club {
-  font-size: clamp(1.6rem, 7.5vw, 2.25rem);
+  font-size: clamp(1.45rem, 6.8vw, 2.25rem);
 }
 
 h1.with-club .logo-icon {
@@ -84,9 +90,9 @@ h1.with-club .logo-icon {
 }
 
 .logo-icon {
-  height: 1.4rem;
+  height: 0.62em;
   width: auto;
-  margin: 0.45rem -0.08rem 0;
+  margin: 0.2em -0.035em 0;
   display: inline-block;
 }
 
@@ -99,19 +105,19 @@ h1.with-club .logo-icon {
 .header-actions {
   display: flex;
   align-items: center;
-  gap: 0.35rem;
+  gap: 0.3rem;
   flex-shrink: 0;
 }
 
 .header-button {
   height: 2rem;
-  padding: 0 0.7rem;
+  padding: 0 0.6rem;
   border: 2px solid #667eea;
   border-radius: 999px;
   background: transparent;
   color: #ffffff;
   font-family: inherit;
-  font-size: 0.85rem;
+  font-size: 0.8rem;
   font-weight: 600;
   cursor: pointer;
   transition: background 0.2s ease;
