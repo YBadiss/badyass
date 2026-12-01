@@ -94,23 +94,17 @@ export default class Player {
     return Math.max(0, 1 - Math.abs(this.age - other.age) / 4)
   }
 
+  // Distinct clubs: a return to a former club (A -> B -> A) counts A once.
+  get uniqueClubIds(): string[] {
+    return [...new Set(this.clubIds)]
+  }
+
+  // Share of this player's distinct clubs that the other player also played for.
   getClubSimilarity(other: Player): number {
-    if (this.clubIds.length === 0) return 0
-
-    // Manually compare to avoid Vue proxy issues with .includes()
-    let matches = 0
-    for (let i = 0; i < this.clubIds.length; i++) {
-      const thisClubId = this.clubIds[i]
-      for (let j = 0; j < other.clubIds.length; j++) {
-        const otherClubId = other.clubIds[j]
-        if (thisClubId === otherClubId) {
-          matches++
-          break
-        }
-      }
-    }
-
-    return matches / this.clubIds.length
+    const clubs = this.uniqueClubIds
+    if (clubs.length === 0) return 0
+    const otherClubs = new Set(other.clubIds)
+    return clubs.filter(id => otherClubs.has(id)).length / clubs.length
   }
 
   getOverallSimilarity(other: Player): number {

@@ -58,7 +58,8 @@ const ageDisplay = computed(() => {
 })
 
 const clubDisplay = computed(() => {
-  return `${clubSimilarity.value * props.targetPlayer!.clubIds.length}/${props.targetPlayer!.clubIds.length} clubs`
+  const total = props.targetPlayer!.uniqueClubIds.length
+  return `${Math.round(clubSimilarity.value * total)}/${total} clubs`
 })
 </script>
 
@@ -66,7 +67,7 @@ const clubDisplay = computed(() => {
   <div class="guess-item" :class="props.guess.getSimilarityColor(overallSimilarity)">
     <div class="guess-content">
       <div class="guess-header">
-        {{ index !== null ? `${index + 1}/${maxGuesses}` : '' }}
+        {{ index !== null ? `${index + 1}/${maxGuesses}` : 'Answer' }}
         <a
           :href="guess.transfermarktUrl"
           target="_blank"
