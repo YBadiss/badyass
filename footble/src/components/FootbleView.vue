@@ -46,12 +46,14 @@ const copyShareTextToClipboard = async () => {
       :player="props.gameState.player"
       :main-url="props.mainUrl"
     />
-    <!-- Hidden once the game is over: the end screen shows the whole portrait. -->
+    <!-- Same spot during and after the game: partial face, then the answer and Share. -->
     <FaceReveal
-      v-if="!props.gameState.isGameOver"
       :player="props.gameState.player"
       :wrong-guesses="props.gameState.guessedPlayers.length - (props.gameState.isGameWon ? 1 : 0)"
       :max-guesses="props.gameState.maxGuesses"
+      :is-game-over="props.gameState.isGameOver"
+      :is-game-won="props.gameState.isGameWon"
+      @share-clicked="copyShareTextToClipboard"
     />
   </div>
   <div class="game-section">
@@ -67,7 +69,6 @@ const copyShareTextToClipboard = async () => {
       :max-guesses="props.gameState.maxGuesses"
       :is-game-won="props.gameState.isGameWon"
       :is-game-over="props.gameState.isGameOver"
-      @share-clicked="copyShareTextToClipboard"
     />
   </div>
 </template>
