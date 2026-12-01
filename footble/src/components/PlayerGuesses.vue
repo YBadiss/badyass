@@ -42,6 +42,22 @@ const shareClicked = () => {
           {{ copyButtonText }}
         </button>
       </div>
+      <a
+        v-if="targetPlayer"
+        class="answer-reveal"
+        :href="targetPlayer.transfermarktUrl"
+        target="_blank"
+        rel="noopener noreferrer"
+      >
+        <img
+          v-if="targetPlayer.imageUrl"
+          class="answer-portrait"
+          :src="targetPlayer.imageUrl"
+          :alt="targetPlayer.name"
+        />
+        <span class="answer-name">{{ targetPlayer.name }}</span>
+        <span class="answer-link">View on Transfermarkt ↗</span>
+      </a>
       <div v-if="!isGameWon && targetPlayer" class="answer-divider">
         <span>The answer was:</span>
       </div>
@@ -142,6 +158,41 @@ const shareClicked = () => {
 .share-button.copied {
   background: #764ba2;
   cursor: default;
+}
+
+.answer-reveal {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.25rem;
+  padding: 0.75rem 1.5rem;
+  border-radius: 12px;
+  color: #ffffff;
+  text-decoration: none;
+  transition: background 0.2s ease;
+}
+
+.answer-reveal:hover {
+  background: #262626;
+}
+
+.answer-portrait {
+  width: 96px;
+  height: 124px;
+  object-fit: cover;
+  border-radius: 8px;
+  border: 2px solid #667eea;
+  background: #262626;
+}
+
+.answer-name {
+  font-size: 1.1rem;
+  font-weight: 600;
+}
+
+.answer-link {
+  font-size: 0.85rem;
+  color: #a5b4fc;
 }
 
 .guesses-list {

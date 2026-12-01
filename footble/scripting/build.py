@@ -114,12 +114,14 @@ def main() -> None:
         fee = max(m["fee"] for m in moves)
         if len(moves) < MIN_MOVES or top_league < MIN_TOP_LEAGUE_MOVES or max(peak, fee) < MIN_VALUE:
             continue
+        if p["portrait"] in ("", "default.jpg"):  # the end screen shows the answer's portrait
+            continue
 
         row = {
             "id": p["id"],
             "slug": p["slug"],
             "name": " ".join(p["name"].split("(")[0].split()),  # TM has stray double spaces
-            "image": p["portrait"] if p["portrait"] not in ("", "default.jpg") else None,
+            "image": p["portrait"],
             "citizenship": citizenship(p),
             "position": {"short_name": p["position"], "group": POSITION_GROUPS.get(p["position_group"])},
             "date_of_birth": p["date_of_birth"],

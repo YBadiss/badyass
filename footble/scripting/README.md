@@ -55,7 +55,7 @@ everything.
   a move and the fee paid at a move. Transfermarkt has market values only from
   about 2004, but fees go back much further.
 - **Guessable** (`players.json`, also the pool for club challenges): ≥ 2 moves,
-  ≥ 1 of them to a top-league club, value ≥ €2M.
+  ≥ 1 of them to a top-league club, value ≥ €2M, and a portrait on Transfermarkt.
 - **Daily** (`top_players.json`): ≥ 4 moves, ≥ 75 % of them to top-league clubs,
   ≥ 2 different top clubs, first move in 1998 or later, and either a peak market
   value ≥ €40M or, for careers that started before 2005, a fee ≥ €15M at a move.

@@ -46,6 +46,10 @@ export default class Player {
       : null
   }
 
+  get transfermarktUrl() {
+    return `https://www.transfermarkt.fr/${this.slug}/profil/spieler/${this.id}`
+  }
+
   get age() {
     return Math.floor(
       (new Date().getTime() - new Date(this.date_of_birth).getTime()) /
