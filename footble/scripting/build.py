@@ -204,7 +204,12 @@ def main() -> None:
 
     # Clubs offered for "club challenges": every top-league club with at least one answer.
     club_rows = [
-        {"id": cid, "name": clubs[cid]["name"].split("(")[0].strip(), "players": club_players[cid]}
+        {
+            "id": cid,
+            "name": clubs[cid]["name"].split("(")[0].strip(),
+            "short_name": clubs[cid]["short_name"].split("(")[0].strip(),
+            "players": club_players[cid],
+        }
         for cid in sorted(top_league_clubs, key=int)
         if club_players[cid]
     ]

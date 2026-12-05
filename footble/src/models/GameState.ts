@@ -13,6 +13,8 @@ export default class GameState {
   public storage: Storage
   public maxGuesses: number
   public customClub: Club | null
+  /** True when playing a shared ?player= challenge rather than a daily puzzle. */
+  public isPlayerChallenge = false
 
   constructor(storage: Storage, maxGuesses: number) {
     this.topPlayers = []
@@ -35,6 +37,7 @@ export default class GameState {
       if (playerId) {
         // Load specific player by ID
         this.player = this.allPlayers.find(p => p.id === playerId) || null
+        this.isPlayerChallenge = this.player !== null
         if (!this.player) {
           console.warn(`Player with ID ${playerId} not found`)
         }
@@ -168,6 +171,7 @@ const fetchPlayers = async (filepath: string): Promise<Player[]> => {
 interface ClubData {
   id: string
   name: string
+  short_name?: string
   players: string[]
 }
 
@@ -178,7 +182,9 @@ const fetchClubs = async (filepath: string): Promise<Club[]> => {
       throw new Error(`Failed to fetch clubs: ${clubResponse.status} ${clubResponse.statusText}`)
     }
     const data = await clubResponse.json()
-    return data.map((club: ClubData) => new Club(club.id, club.name, club.players))
+    return data.map(
+      (club: ClubData) => new Club(club.id, club.name, club.short_name || club.name, club.players)
+    )
   } catch (error) {
     console.error(`Error fetching clubs from ${filepath}:`, error)
     throw error

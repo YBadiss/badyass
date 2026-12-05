@@ -30,7 +30,14 @@ const shareText = () => {
     guessResults.push('➖')
   }
 
-  return `#FOOTBLE #${props.gameState.gameNumber} | ${props.gameState.guessedPlayers.length}/${props.gameState.maxGuesses}\n\n${guessResults.join('')}\n\n${props.mainUrl}${window.location.search}`
+  const state = props.gameState
+  const score = `${state.isGameWon ? state.guessedPlayers.length : 'X'}/${state.maxGuesses}`
+  const title = state.isPlayerChallenge
+    ? 'Footble challenge'
+    : state.customClub
+      ? `Footble ${state.customClub.shortName} #${state.gameNumber}`
+      : `Footble #${state.gameNumber}`
+  return `${title} · ${score}\n${guessResults.join('')}\n${props.mainUrl}${window.location.search}`
 }
 
 const copyShareTextToClipboard = async () => {

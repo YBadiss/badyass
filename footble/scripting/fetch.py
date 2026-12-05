@@ -146,6 +146,7 @@ def trim_club(c: dict) -> dict:
     return {
         "id": c["id"],
         "name": c["name"],
+        "short_name": b.get("shortName") or c["name"],  # "PSG", "Man City": used in share texts
         "main_club_id": b["mainClubId"],
         "competition_id": b["primaryCompetitionId"],
     }
@@ -258,8 +259,9 @@ def main() -> None:
     dump("players", players)
 
     club_ids = {c for p in players.values() for t in p.get("transfers", []) for c in (t["from"], t["to"])} - {"", "0"}
-    missing = sorted(club_ids - set(clubs), key=int)
-    print(f"Clubs: {len(missing)} new")
+    # Also refetch clubs saved before short_name was kept.
+    missing = sorted((club_ids - set(clubs)) | {c for c in clubs if "short_name" not in clubs[c]}, key=int)
+    print(f"Clubs: {len(missing)} to fetch")
     for c in batched(missing, "clubs") if missing else []:
         clubs[c["id"]] = trim_club(c)
     # mainClubIds can point to clubs we have not seen yet
