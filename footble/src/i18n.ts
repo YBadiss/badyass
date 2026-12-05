@@ -303,8 +303,46 @@ export function t(key: MessageKey, params: Record<string, string | number> = {})
 
 const regionNames: Partial<Record<Locale, Intl.DisplayNames>> = {}
 
-/** Country name in the current language, from its ISO alpha-2 code. */
+// The UK home nations play as separate football teams, but Intl only names sovereign states.
+const HOME_NATIONS: Record<string, Record<Locale, string>> = {
+  'GB-ENG': {
+    en: 'England',
+    tr: 'İngiltere',
+    es: 'Inglaterra',
+    fr: 'Angleterre',
+    de: 'England',
+    nl: 'Engeland'
+  },
+  'GB-SCT': {
+    en: 'Scotland',
+    tr: 'İskoçya',
+    es: 'Escocia',
+    fr: 'Écosse',
+    de: 'Schottland',
+    nl: 'Schotland'
+  },
+  'GB-WLS': {
+    en: 'Wales',
+    tr: 'Galler',
+    es: 'Gales',
+    fr: 'Pays de Galles',
+    de: 'Wales',
+    nl: 'Wales'
+  },
+  'GB-NIR': {
+    en: 'Northern Ireland',
+    tr: 'Kuzey İrlanda',
+    es: 'Irlanda del Norte',
+    fr: 'Irlande du Nord',
+    de: 'Nordirland',
+    nl: 'Noord-Ierland'
+  }
+}
+
+/** Country name in the current language, from its ISO alpha-2 code (or GB-ENG etc.). */
 export function countryName(alpha2: string, fallback: string): string {
+  const homeNation = HOME_NATIONS[alpha2.toUpperCase()]
+  if (homeNation) return homeNation[locale.value]
   try {
     regionNames[locale.value] ??= new Intl.DisplayNames([locale.value], { type: 'region' })
     return regionNames[locale.value]!.of(alpha2.toUpperCase()) ?? fallback
