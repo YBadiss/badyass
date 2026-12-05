@@ -77,11 +77,12 @@ const revealed = computed(() => new Set(revealOrder.value.slice(0, revealedCount
       <div class="tiles" :style="{ gridTemplateColumns: `repeat(${FACE_COLUMNS}, 1fr)` }">
         <div v-for="i in TILES" :key="i" class="tile" :class="{ open: revealed.has(i - 1) }" />
       </div>
-      <div v-if="isGameOver" class="game-status" :class="isGameWon ? 'won' : 'lost'">
-        {{ isGameWon ? t('won') : t('lost') }}
-      </div>
     </component>
     <template v-if="isGameOver">
+      <!-- Under the portrait, not over it, so the face stays fully visible. -->
+      <div class="game-status" :class="isGameWon ? 'won' : 'lost'">
+        {{ isGameWon ? t('won') : t('lost') }}
+      </div>
       <a
         class="answer-name"
         :href="player.transfermarktUrl"
@@ -175,13 +176,6 @@ const revealed = computed(() => new Set(revealOrder.value.slice(0, revealedCount
   color: #a5b4fc;
 }
 
-.game-status {
-  position: absolute;
-  left: 0;
-  right: 0;
-  bottom: 0;
-}
-
 .game-status,
 .share-button {
   width: 100%;
@@ -193,14 +187,18 @@ const revealed = computed(() => new Set(revealOrder.value.slice(0, revealedCount
   color: #ffffff;
 }
 
+.game-status {
+  padding: 0;
+  line-height: 1.2;
+  background: none;
+}
+
 .game-status.won {
-  background: rgba(76, 175, 80, 0.92);
-  border-radius: 0;
+  color: #4caf50;
 }
 
 .game-status.lost {
-  background: rgba(239, 68, 68, 0.92);
-  border-radius: 0;
+  color: #ef4444;
 }
 
 .share-button {
