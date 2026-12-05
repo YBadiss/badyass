@@ -57,6 +57,10 @@ who moved in the last 3 years or are in a current top-league squad. Pass
   do not count), e.g. Kubo's loan spells away from a Real Madrid he never played
   for. A club is only removed when the game log covers the player's time there,
   so older careers with thin data keep their clubs.
+- **Paper moves**: in the path players see, a spell shorter than a week is
+  skipped (a loan ending on 30 June and the next deal signed on 1 July), so
+  Luque's "Ajax → Málaga → Ajax → Málaga" shows as "Ajax → Málaga". The rules
+  below still count those moves, which keeps the daily list unchanged.
 - **Top-league club**: any club that has played in the Premier League, LaLiga,
   Serie A, Bundesliga or Ligue 1 at some point (not necessarily at the time of
   the move). **Top club**: listed in `seed/top_clubs.json`.

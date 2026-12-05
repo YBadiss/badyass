@@ -43,6 +43,10 @@ DAILY_OLD_CAREER_MIN_FEE = 15_000_000
 # first team (reserve and youth sides do not count). Players on loan from a club they
 # never played for (e.g. Kubo at Real Madrid) lose that club.
 MIN_FIRST_TEAM_GAMES = 1
+# A spell this short is a paper move (a loan ending on 30 June, the next deal on 1 July), not
+# time at the club: the path shown "Ajax -> Málaga -> Ajax -> Málaga" becomes "Ajax -> Málaga".
+# Display only: the selection rules still count these moves, so the daily list stays put.
+MIN_STINT_DAYS = 7
 
 # Kept from the original data source so similarity scoring does not change.
 POSITION_GROUPS = {"GOALKEEPER": "Defense", "DEFENDER": "Defense", "MIDFIELDER": "Midfield", "FORWARD": "Attack"}
@@ -137,6 +141,18 @@ def main() -> None:
         new_moves = [m for _, m in kept[1:] if m is not None]
         return new_path, new_moves
 
+    def drop_paper_stints(path: list[str], moves: list[dict]) -> list[str]:
+        """The path without spells shorter than MIN_STINT_DAYS, consecutive duplicates merged."""
+        shown: list[str] = []
+        for i, club in enumerate(path):
+            if 0 < i < len(path) - 1:
+                days = (date.fromisoformat(moves[i]["date"]) - date.fromisoformat(moves[i - 1]["date"])).days
+                if days < MIN_STINT_DAYS:
+                    continue
+            if not shown or shown[-1] != club:
+                shown.append(club)
+        return shown
+
     unknown_countries = defaultdict(int)
 
     def citizenship(p: dict) -> list[dict]:
@@ -179,15 +195,17 @@ def main() -> None:
             "citizenship": citizenship(p),
             "position": {"short_name": p["position"], "group": POSITION_GROUPS.get(p["position_group"])},
             "date_of_birth": p["date_of_birth"],
-            "club_ids": path,
+            "club_ids": drop_paper_stints(path, moves),
         }
         public.append(row)
+        if row["club_ids"] != path:
+            stats["paths without paper moves"] += 1
         if path != full_path:
             stats["guessable paths shortened"] += 1
             stats["clubs dropped"] += len(set(full_path) - set(path))
         if len(moves) >= CLUB_MIN_MOVES and top_league >= CLUB_MIN_TOP_LEAGUE_MOVES:
             stats["club challenge answers"] += 1
-            for club_id in dict.fromkeys(path):
+            for club_id in dict.fromkeys(row["club_ids"]):
                 club_players[club_id].append(p["id"])
 
         if (
