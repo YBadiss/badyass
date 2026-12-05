@@ -42,9 +42,10 @@ who moved in the last 3 years or are in a current top-league squad. Pass
   "top club move". It was computed once from the old dataset: ≥ 10 top-league
   seasons since 1990 and ≥ 10 % of them finished in the top 3 to 5. Edit it freely.
 - `seed/countries.json`: Transfermarkt nationality id → `{country, alpha2}`.
-  It comes from `https://www.transfermarkt.com/quickselect/countries`. Overseas
-  territories and the home nations are folded into their sovereign state, and
-  historical states into their successor. `build.py` lists any unmapped id.
+  It comes from `https://www.transfermarkt.com/quickselect/countries`. The UK home
+  nations (`GB-ENG`, `GB-SCT`, `GB-WLS`, `GB-NIR`) and the British territories keep
+  their own flag, since they play as separate teams. Other overseas territories are
+  folded into their sovereign state, and historical states into their successor. `build.py` lists any unmapped id.
 
 ## Selection rules (`build.py`)
 
