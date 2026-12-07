@@ -1,413 +1,6 @@
 {
-  "timestamp": "2026-12-06T19:22:58.346Z",
+  "timestamp": "2026-12-07T01:18:49.345Z",
   "classes": [
-    {
-      "timestamp": "2026-12-06T09:00:00.000Z",
-      "location": "Paris  9 Bergère",
-      "activity": {
-        "name": "Soft",
-        "icon": "https://design.swedishfit.com/vf7862552f2bed135/common/img/activity/icon_20_soft.svg"
-      },
-      "teacher": "Elsa O",
-      "status": "PASSED",
-      "link": "https://www.swedishfit.fr/cours/detail/755430"
-    },
-    {
-      "timestamp": "2026-12-06T09:00:00.000Z",
-      "location": "Paris 10 Chaudron",
-      "activity": {
-        "name": "Standard",
-        "icon": "https://design.swedishfit.com/vf7862552f2bed135/common/img/activity/icon_30_standard.svg"
-      },
-      "teacher": "Maud R",
-      "status": "PASSED",
-      "link": "https://www.swedishfit.fr/cours/detail/759165"
-    },
-    {
-      "timestamp": "2026-12-06T09:30:00.000Z",
-      "location": "Paris  6 Sainte-Geneviève",
-      "activity": {
-        "name": "Standard",
-        "icon": "https://design.swedishfit.com/vf7862552f2bed135/common/img/activity/icon_30_standard.svg"
-      },
-      "teacher": "Nao",
-      "status": "PASSED",
-      "link": "https://www.swedishfit.fr/cours/detail/750056"
-    },
-    {
-      "timestamp": "2026-12-06T09:30:00.000Z",
-      "location": "Paris  8 Fénelon Sainte Marie",
-      "activity": {
-        "name": "Standard",
-        "icon": "https://design.swedishfit.com/vf7862552f2bed135/common/img/activity/icon_30_standard.svg"
-      },
-      "teacher": "Suzie R",
-      "status": "PASSED",
-      "link": "https://www.swedishfit.fr/cours/detail/751000"
-    },
-    {
-      "timestamp": "2026-12-06T09:30:00.000Z",
-      "location": "Paris 11 Charles Péguy",
-      "activity": {
-        "name": "Pilates",
-        "icon": "https://design.swedishfit.com/vf7862552f2bed135/common/img/activity/icon_80_pilates.svg"
-      },
-      "teacher": "Salima K",
-      "status": "PASSED",
-      "link": "https://www.swedishfit.fr/cours/detail/760903"
-    },
-    {
-      "timestamp": "2026-12-06T09:30:00.000Z",
-      "location": "Paris 14 Sainte Catherine Labouré",
-      "activity": {
-        "name": "Pilates",
-        "icon": "https://design.swedishfit.com/vf7862552f2bed135/common/img/activity/icon_80_pilates.svg"
-      },
-      "teacher": "Alain N",
-      "status": "PASSED",
-      "link": "https://www.swedishfit.fr/cours/detail/752709"
-    },
-    {
-      "timestamp": "2026-12-06T09:30:00.000Z",
-      "location": "Paris 20 Prairies",
-      "activity": {
-        "name": "Standard",
-        "icon": "https://design.swedishfit.com/vf7862552f2bed135/common/img/activity/icon_30_standard.svg"
-      },
-      "teacher": "Chloé R",
-      "status": "PASSED",
-      "link": "https://www.swedishfit.fr/cours/detail/761029"
-    },
-    {
-      "timestamp": "2026-12-06T10:00:00.000Z",
-      "location": "Paris  9 Bergère",
-      "activity": {
-        "name": "Cardio Pump",
-        "icon": "https://design.swedishfit.com/vf7862552f2bed135/common/img/activity/icon_46_cardiopump.svg"
-      },
-      "teacher": "Flora RBenjamin Z",
-      "status": "PASSED",
-      "link": "https://www.swedishfit.fr/cours/detail/755448"
-    },
-    {
-      "timestamp": "2026-12-06T10:00:00.000Z",
-      "location": "Paris 10 Chaudron",
-      "activity": {
-        "name": "Core",
-        "icon": "https://design.swedishfit.com/vf7862552f2bed135/common/img/activity/icon_95_core.svg"
-      },
-      "teacher": "Béatrice D",
-      "status": "PASSED",
-      "link": "https://www.swedishfit.fr/cours/detail/754055"
-    },
-    {
-      "timestamp": "2026-12-06T10:00:00.000Z",
-      "location": "Paris 12 Arago",
-      "activity": {
-        "name": "Intensif",
-        "icon": "https://design.swedishfit.com/vf7862552f2bed135/common/img/activity/icon_40_intensif.svg"
-      },
-      "teacher": "Laura B",
-      "status": "PASSED",
-      "link": "https://www.swedishfit.fr/cours/detail/749240"
-    },
-    {
-      "timestamp": "2026-12-06T10:00:00.000Z",
-      "location": "Paris 13 Gymnase Rodin",
-      "activity": {
-        "name": "Standard",
-        "icon": "https://design.swedishfit.com/vf7862552f2bed135/common/img/activity/icon_30_standard.svg"
-      },
-      "teacher": "Alexis D",
-      "status": "PASSED",
-      "link": "https://www.swedishfit.fr/cours/detail/748677"
-    },
-    {
-      "timestamp": "2026-12-06T10:00:00.000Z",
-      "location": "Paris 17 Champerret",
-      "activity": {
-        "name": "Standard",
-        "icon": "https://design.swedishfit.com/vf7862552f2bed135/common/img/activity/icon_30_standard.svg"
-      },
-      "teacher": "Clémence LE",
-      "status": "PASSED",
-      "link": "https://www.swedishfit.fr/cours/detail/749953"
-    },
-    {
-      "timestamp": "2026-12-06T10:00:00.000Z",
-      "location": "Paris 18 Saint-Louis",
-      "activity": {
-        "name": "Standard",
-        "icon": "https://design.swedishfit.com/vf7862552f2bed135/common/img/activity/icon_30_standard.svg"
-      },
-      "teacher": "Sandrine L",
-      "status": "PASSED",
-      "link": "https://www.swedishfit.fr/cours/detail/756255"
-    },
-    {
-      "timestamp": "2026-12-06T10:00:00.000Z",
-      "location": "Paris 19 L'Initiative",
-      "activity": {
-        "name": "Standard",
-        "icon": "https://design.swedishfit.com/vf7862552f2bed135/common/img/activity/icon_30_standard.svg"
-      },
-      "teacher": "Vincent H",
-      "status": "PASSED",
-      "link": "https://www.swedishfit.fr/cours/detail/760915"
-    },
-    {
-      "timestamp": "2026-12-06T10:30:00.000Z",
-      "location": "Paris  8 Fénelon Sainte Marie",
-      "activity": {
-        "name": "Yoga",
-        "icon": "https://design.swedishfit.com/vf7862552f2bed135/common/img/activity/icon_75_yoga.svg"
-      },
-      "teacher": "Violette F",
-      "status": "PASSED",
-      "link": "https://www.swedishfit.fr/cours/detail/751017"
-    },
-    {
-      "timestamp": "2026-12-06T10:30:00.000Z",
-      "location": "Paris 11 Charles Péguy",
-      "activity": {
-        "name": "Dance",
-        "icon": "https://design.swedishfit.com/vf7862552f2bed135/common/img/activity/icon_67_dance.svg"
-      },
-      "teacher": "Salima K",
-      "status": "PASSED",
-      "link": "https://www.swedishfit.fr/cours/detail/760909"
-    },
-    {
-      "timestamp": "2026-12-06T10:30:00.000Z",
-      "location": "Paris 14 Cité Universitaire - Arts et Métiers",
-      "activity": {
-        "name": "Standard",
-        "icon": "https://design.swedishfit.com/vf7862552f2bed135/common/img/activity/icon_30_standard.svg"
-      },
-      "teacher": "Camille PH",
-      "status": "PASSED",
-      "link": "https://www.swedishfit.fr/cours/detail/752724"
-    },
-    {
-      "timestamp": "2026-12-06T10:30:00.000Z",
-      "location": "Paris 14 Sainte Catherine Labouré",
-      "activity": {
-        "name": "Standard",
-        "icon": "https://design.swedishfit.com/vf7862552f2bed135/common/img/activity/icon_30_standard.svg"
-      },
-      "teacher": "Alain N",
-      "status": "PASSED",
-      "link": "https://www.swedishfit.fr/cours/detail/752742"
-    },
-    {
-      "timestamp": "2026-12-06T10:30:00.000Z",
-      "location": "Paris 20 Prairies",
-      "activity": {
-        "name": "Pilates",
-        "icon": "https://design.swedishfit.com/vf7862552f2bed135/common/img/activity/icon_80_pilates.svg"
-      },
-      "teacher": "Chloé R",
-      "status": "PASSED",
-      "link": "https://www.swedishfit.fr/cours/detail/761033"
-    },
-    {
-      "timestamp": "2026-12-06T11:00:00.000Z",
-      "location": "Paris  9 Bergère",
-      "activity": {
-        "name": "Standard",
-        "icon": "https://design.swedishfit.com/vf7862552f2bed135/common/img/activity/icon_30_standard.svg"
-      },
-      "teacher": "Jen",
-      "status": "PASSED",
-      "link": "https://www.swedishfit.fr/cours/detail/755466"
-    },
-    {
-      "timestamp": "2026-12-06T11:00:00.000Z",
-      "location": "Paris 10 Chaudron",
-      "activity": {
-        "name": "Flex",
-        "icon": "https://design.swedishfit.com/vf7862552f2bed135/common/img/activity/icon_96_flex.svg"
-      },
-      "teacher": "Joaquine B",
-      "status": "PASSED",
-      "link": "https://www.swedishfit.fr/cours/detail/754073"
-    },
-    {
-      "timestamp": "2026-12-06T11:00:00.000Z",
-      "location": "Paris 12 Arago",
-      "activity": {
-        "name": "Standard",
-        "icon": "https://design.swedishfit.com/vf7862552f2bed135/common/img/activity/icon_30_standard.svg"
-      },
-      "teacher": "Thierry G",
-      "status": "PASSED",
-      "link": "https://www.swedishfit.fr/cours/detail/749257"
-    },
-    {
-      "timestamp": "2026-12-06T11:00:00.000Z",
-      "location": "Paris 19 L'Initiative",
-      "activity": {
-        "name": "Yoga",
-        "icon": "https://design.swedishfit.com/vf7862552f2bed135/common/img/activity/icon_75_yoga.svg"
-      },
-      "teacher": "Léa",
-      "status": "PASSED",
-      "link": "https://www.swedishfit.fr/cours/detail/760922"
-    },
-    {
-      "timestamp": "2026-12-06T12:00:00.000Z",
-      "location": "Paris  9 Bergère",
-      "activity": {
-        "name": "Yoga",
-        "icon": "https://design.swedishfit.com/vf7862552f2bed135/common/img/activity/icon_75_yoga.svg"
-      },
-      "teacher": "Hélène Hé",
-      "status": "PASSED",
-      "link": "https://www.swedishfit.fr/cours/detail/755484"
-    },
-    {
-      "timestamp": "2026-12-06T12:00:00.000Z",
-      "location": "Paris 10 Chaudron",
-      "activity": {
-        "name": "Cardio Pump",
-        "icon": "https://design.swedishfit.com/vf7862552f2bed135/common/img/activity/icon_46_cardiopump.svg"
-      },
-      "teacher": "Thomas V",
-      "status": "PASSED",
-      "link": "https://www.swedishfit.fr/cours/detail/757874"
-    },
-    {
-      "timestamp": "2026-12-06T16:00:00.000Z",
-      "location": "Paris  7 Sainte-Jeanne-Elisabeth",
-      "activity": {
-        "name": "Core",
-        "icon": "https://design.swedishfit.com/vf7862552f2bed135/common/img/activity/icon_95_core.svg"
-      },
-      "teacher": "Mélanie A",
-      "status": "PASSED",
-      "link": "https://www.swedishfit.fr/cours/detail/751561"
-    },
-    {
-      "timestamp": "2026-12-06T16:00:00.000Z",
-      "location": "Paris  9 Bergère",
-      "activity": {
-        "name": "Standard",
-        "icon": "https://design.swedishfit.com/vf7862552f2bed135/common/img/activity/icon_30_standard.svg"
-      },
-      "teacher": "Laurent",
-      "status": "PASSED",
-      "link": "https://www.swedishfit.fr/cours/detail/755502"
-    },
-    {
-      "timestamp": "2026-12-06T16:00:00.000Z",
-      "location": "Paris 10 Chaudron",
-      "activity": {
-        "name": "Cardio Max",
-        "icon": "https://design.swedishfit.com/vf7862552f2bed135/common/img/activity/icon_48_cardiomax.svg"
-      },
-      "teacher": "Juliette",
-      "status": "PASSED",
-      "link": "https://www.swedishfit.fr/cours/detail/757836"
-    },
-    {
-      "timestamp": "2026-12-06T16:00:00.000Z",
-      "location": "Paris 12 Arago",
-      "activity": {
-        "name": "Circuit",
-        "icon": "https://design.swedishfit.com/vf7862552f2bed135/common/img/activity/icon_47_circuit.svg"
-      },
-      "teacher": "Omar",
-      "status": "PASSED",
-      "link": "https://www.swedishfit.fr/cours/detail/749275"
-    },
-    {
-      "timestamp": "2026-12-06T16:00:00.000Z",
-      "location": "Paris 18 Saint-Louis",
-      "activity": {
-        "name": "Dance",
-        "icon": "https://design.swedishfit.com/vf7862552f2bed135/common/img/activity/icon_67_dance.svg"
-      },
-      "teacher": "Léa",
-      "status": "PASSED",
-      "link": "https://www.swedishfit.fr/cours/detail/759325"
-    },
-    {
-      "timestamp": "2026-12-06T16:30:00.000Z",
-      "location": "Paris 13 Gymnase Rodin",
-      "activity": {
-        "name": "Standard",
-        "icon": "https://design.swedishfit.com/vf7862552f2bed135/common/img/activity/icon_30_standard.svg"
-      },
-      "teacher": "Mathieu La",
-      "status": "PASSED",
-      "link": "https://www.swedishfit.fr/cours/detail/748695"
-    },
-    {
-      "timestamp": "2026-12-06T17:00:00.000Z",
-      "location": "Paris  7 Sainte-Jeanne-Elisabeth",
-      "activity": {
-        "name": "Flex",
-        "icon": "https://design.swedishfit.com/vf7862552f2bed135/common/img/activity/icon_96_flex.svg"
-      },
-      "teacher": "Mélanie A",
-      "status": "PASSED",
-      "link": "https://www.swedishfit.fr/cours/detail/759980"
-    },
-    {
-      "timestamp": "2026-12-06T17:00:00.000Z",
-      "location": "Paris  9 Bergère",
-      "activity": {
-        "name": "Cardio Pump",
-        "icon": "https://design.swedishfit.com/vf7862552f2bed135/common/img/activity/icon_46_cardiopump.svg"
-      },
-      "teacher": "Françoise B",
-      "status": "PASSED",
-      "link": "https://www.swedishfit.fr/cours/detail/755520"
-    },
-    {
-      "timestamp": "2026-12-06T17:00:00.000Z",
-      "location": "Paris 10 Chaudron",
-      "activity": {
-        "name": "Pilates",
-        "icon": "https://design.swedishfit.com/vf7862552f2bed135/common/img/activity/icon_80_pilates.svg"
-      },
-      "teacher": "Juliette",
-      "status": "PASSED",
-      "link": "https://www.swedishfit.fr/cours/detail/757855"
-    },
-    {
-      "timestamp": "2026-12-06T17:00:00.000Z",
-      "location": "Paris 12 Arago",
-      "activity": {
-        "name": "Pilates",
-        "icon": "https://design.swedishfit.com/vf7862552f2bed135/common/img/activity/icon_80_pilates.svg"
-      },
-      "teacher": "Omar",
-      "status": "PASSED",
-      "link": "https://www.swedishfit.fr/cours/detail/749293"
-    },
-    {
-      "timestamp": "2026-12-06T17:00:00.000Z",
-      "location": "Paris 14 La Bruyère",
-      "activity": {
-        "name": "Core",
-        "icon": "https://design.swedishfit.com/vf7862552f2bed135/common/img/activity/icon_95_core.svg"
-      },
-      "teacher": "Fermeture exceptionnelle 6.12.26",
-      "status": "CANCELLED",
-      "link": "https://www.swedishfit.fr/cours/detail/752756"
-    },
-    {
-      "timestamp": "2026-12-06T17:00:00.000Z",
-      "location": "Paris 18 Saint-Louis",
-      "activity": {
-        "name": "Yoga",
-        "icon": "https://design.swedishfit.com/vf7862552f2bed135/common/img/activity/icon_75_yoga.svg"
-      },
-      "teacher": "Léa",
-      "status": "PASSED",
-      "link": "https://www.swedishfit.fr/cours/detail/756288"
-    },
     {
       "timestamp": "2026-12-07T09:00:00.000Z",
       "location": "Paris  9 Bergère",
@@ -427,7 +20,7 @@
         "icon": "https://design.swedishfit.com/vf7862552f2bed135/common/img/activity/icon_75_yoga.svg"
       },
       "teacher": "Scarlett F",
-      "status": "FULL",
+      "status": "AVAILABLE",
       "link": "https://www.swedishfit.fr/cours/detail/760489"
     },
     {
@@ -438,7 +31,7 @@
         "icon": "https://design.swedishfit.com/vf7862552f2bed135/common/img/activity/icon_46_cardiopump.svg"
       },
       "teacher": "Alice R",
-      "status": "FULL",
+      "status": "AVAILABLE",
       "link": "https://www.swedishfit.fr/cours/detail/754146"
     },
     {
@@ -449,7 +42,7 @@
         "icon": "https://design.swedishfit.com/vf7862552f2bed135/common/img/activity/icon_95_core.svg"
       },
       "teacher": "Scarlett F",
-      "status": "FULL",
+      "status": "AVAILABLE",
       "link": "https://www.swedishfit.fr/cours/detail/753271"
     },
     {
@@ -482,7 +75,7 @@
         "icon": "https://design.swedishfit.com/vf7862552f2bed135/common/img/activity/icon_46_cardiopump.svg"
       },
       "teacher": "Malika B",
-      "status": "FULL",
+      "status": "AVAILABLE",
       "link": "https://www.swedishfit.fr/cours/detail/759736"
     },
     {
@@ -537,7 +130,7 @@
         "icon": "https://design.swedishfit.com/vf7862552f2bed135/common/img/activity/icon_30_standard.svg"
       },
       "teacher": "Audrey A",
-      "status": "FULL",
+      "status": "AVAILABLE",
       "link": "https://www.swedishfit.fr/cours/detail/754222"
     },
     {
@@ -570,7 +163,7 @@
         "icon": "https://design.swedishfit.com/vf7862552f2bed135/common/img/activity/icon_80_pilates.svg"
       },
       "teacher": "Chiara",
-      "status": "AVAILABLE",
+      "status": "FULL",
       "link": "https://www.swedishfit.fr/cours/detail/759011"
     },
     {
@@ -592,7 +185,7 @@
         "icon": "https://design.swedishfit.com/vf7862552f2bed135/common/img/activity/icon_20_soft.svg"
       },
       "teacher": "Françoise B",
-      "status": "FULL",
+      "status": "AVAILABLE",
       "link": "https://www.swedishfit.fr/cours/detail/754241"
     },
     {
@@ -625,7 +218,7 @@
         "icon": "https://design.swedishfit.com/vf7862552f2bed135/common/img/activity/icon_101_afrovibes.svg"
       },
       "teacher": "Maria A",
-      "status": "FULL",
+      "status": "AVAILABLE",
       "link": "https://www.swedishfit.fr/cours/detail/748714"
     },
     {
@@ -669,7 +262,7 @@
         "icon": "https://design.swedishfit.com/vf7862552f2bed135/common/img/activity/icon_20_soft.svg"
       },
       "teacher": "Cédric",
-      "status": "AVAILABLE",
+      "status": "FULL",
       "link": "https://www.swedishfit.fr/cours/detail/751109"
     },
     {
@@ -801,7 +394,7 @@
         "icon": "https://design.swedishfit.com/vf7862552f2bed135/common/img/activity/icon_30_standard.svg"
       },
       "teacher": "Marie Bé",
-      "status": "FULL",
+      "status": "AVAILABLE",
       "link": "https://www.swedishfit.fr/cours/detail/749446"
     },
     {
@@ -856,7 +449,7 @@
         "icon": "https://design.swedishfit.com/vf7862552f2bed135/common/img/activity/icon_80_pilates.svg"
       },
       "teacher": "Florent CE",
-      "status": "AVAILABLE",
+      "status": "FULL",
       "link": "https://www.swedishfit.fr/cours/detail/756911"
     },
     {
@@ -933,7 +526,7 @@
         "icon": "https://design.swedishfit.com/vf7862552f2bed135/common/img/activity/icon_75_yoga.svg"
       },
       "teacher": "Maria A",
-      "status": "FULL",
+      "status": "AVAILABLE",
       "link": "https://www.swedishfit.fr/cours/detail/748733"
     },
     {
@@ -955,7 +548,7 @@
         "icon": "https://design.swedishfit.com/vf7862552f2bed135/common/img/activity/icon_80_pilates.svg"
       },
       "teacher": "Clara D",
-      "status": "AVAILABLE",
+      "status": "FULL",
       "link": "https://www.swedishfit.fr/cours/detail/761041"
     },
     {
@@ -1010,7 +603,7 @@
         "icon": "https://design.swedishfit.com/vf7862552f2bed135/common/img/activity/icon_80_pilates.svg"
       },
       "teacher": "Cédric",
-      "status": "AVAILABLE",
+      "status": "FULL",
       "link": "https://www.swedishfit.fr/cours/detail/751163"
     },
     {
@@ -1109,7 +702,7 @@
         "icon": "https://design.swedishfit.com/vf7862552f2bed135/common/img/activity/icon_45_cardioflex.svg"
       },
       "teacher": "Romain B",
-      "status": "AVAILABLE",
+      "status": "FULL",
       "link": "https://www.swedishfit.fr/cours/detail/749115"
     },
     {
@@ -1186,7 +779,7 @@
         "icon": "https://design.swedishfit.com/vf7862552f2bed135/common/img/activity/icon_95_core.svg"
       },
       "teacher": "Malika B",
-      "status": "FULL",
+      "status": "AVAILABLE",
       "link": "https://www.swedishfit.fr/cours/detail/754723"
     },
     {
@@ -1219,7 +812,7 @@
         "icon": "https://design.swedishfit.com/vf7862552f2bed135/common/img/activity/icon_46_cardiopump.svg"
       },
       "teacher": "Jérémie",
-      "status": "AVAILABLE",
+      "status": "FULL",
       "link": "https://www.swedishfit.fr/cours/detail/754761"
     },
     {
@@ -1252,7 +845,7 @@
         "icon": "https://design.swedishfit.com/vf7862552f2bed135/common/img/activity/icon_80_pilates.svg"
       },
       "teacher": "Fabrice",
-      "status": "AVAILABLE",
+      "status": "FULL",
       "link": "https://www.swedishfit.fr/cours/detail/756531"
     },
     {
@@ -1362,7 +955,7 @@
         "icon": "https://design.swedishfit.com/vf7862552f2bed135/common/img/activity/icon_82_pilatesfusion.svg"
       },
       "teacher": "Salima K",
-      "status": "AVAILABLE",
+      "status": "FULL",
       "link": "https://www.swedishfit.fr/cours/detail/760522"
     },
     {
@@ -2176,7 +1769,7 @@
         "icon": "https://design.swedishfit.com/vf7862552f2bed135/common/img/activity/icon_30_standard.svg"
       },
       "teacher": "Barbara L",
-      "status": "AVAILABLE",
+      "status": "FULL",
       "link": "https://www.swedishfit.fr/cours/detail/760705"
     },
     {
@@ -2253,7 +1846,7 @@
         "icon": "https://design.swedishfit.com/vf7862552f2bed135/common/img/activity/icon_75_yoga.svg"
       },
       "teacher": "Marine Gi",
-      "status": "FULL",
+      "status": "AVAILABLE",
       "link": "https://www.swedishfit.fr/cours/detail/758724"
     },
     {
@@ -2319,7 +1912,7 @@
         "icon": "https://design.swedishfit.com/vf7862552f2bed135/common/img/activity/icon_40_intensif.svg"
       },
       "teacher": "Romain B",
-      "status": "FULL",
+      "status": "AVAILABLE",
       "link": "https://www.swedishfit.fr/cours/detail/762498"
     },
     {
@@ -2352,7 +1945,7 @@
         "icon": "https://design.swedishfit.com/vf7862552f2bed135/common/img/activity/icon_75_yoga.svg"
       },
       "teacher": "Katia",
-      "status": "FULL",
+      "status": "AVAILABLE",
       "link": "https://www.swedishfit.fr/cours/detail/755046"
     },
     {
@@ -2572,7 +2165,7 @@
         "icon": "https://design.swedishfit.com/vf7862552f2bed135/common/img/activity/icon_44_renfomax.svg"
       },
       "teacher": "Daniel",
-      "status": "AVAILABLE",
+      "status": "FULL",
       "link": "https://www.swedishfit.fr/cours/detail/750134"
     },
     {
@@ -2726,7 +2319,7 @@
         "icon": "https://design.swedishfit.com/vf7862552f2bed135/common/img/activity/icon_80_pilates.svg"
       },
       "teacher": "Camille A",
-      "status": "AVAILABLE",
+      "status": "FULL",
       "link": "https://www.swedishfit.fr/cours/detail/760870"
     },
     {
@@ -3320,7 +2913,7 @@
         "icon": "https://design.swedishfit.com/vf7862552f2bed135/common/img/activity/icon_48_cardiomax.svg"
       },
       "teacher": "Chiara",
-      "status": "AVAILABLE",
+      "status": "FULL",
       "link": "https://www.swedishfit.fr/cours/detail/749224"
     },
     {
@@ -3432,6 +3025,413 @@
       "teacher": "Emma F",
       "status": "FULL",
       "link": "https://www.swedishfit.fr/cours/detail/754020"
+    },
+    {
+      "timestamp": "2026-12-13T09:00:00.000Z",
+      "location": "Paris  9 Bergère",
+      "activity": {
+        "name": "Soft",
+        "icon": "https://design.swedishfit.com/vf7862552f2bed135/common/img/activity/icon_20_soft.svg"
+      },
+      "teacher": "Elsa O",
+      "status": "AVAILABLE",
+      "link": "https://www.swedishfit.fr/cours/detail/755431"
+    },
+    {
+      "timestamp": "2026-12-13T09:00:00.000Z",
+      "location": "Paris 10 Chaudron",
+      "activity": {
+        "name": "Standard",
+        "icon": "https://design.swedishfit.com/vf7862552f2bed135/common/img/activity/icon_30_standard.svg"
+      },
+      "teacher": "Maud R",
+      "status": "AVAILABLE",
+      "link": "https://www.swedishfit.fr/cours/detail/759166"
+    },
+    {
+      "timestamp": "2026-12-13T09:30:00.000Z",
+      "location": "Paris  6 Sainte-Geneviève",
+      "activity": {
+        "name": "Standard",
+        "icon": "https://design.swedishfit.com/vf7862552f2bed135/common/img/activity/icon_30_standard.svg"
+      },
+      "teacher": "Nao",
+      "status": "AVAILABLE",
+      "link": "https://www.swedishfit.fr/cours/detail/750057"
+    },
+    {
+      "timestamp": "2026-12-13T09:30:00.000Z",
+      "location": "Paris  8 Fénelon Sainte Marie",
+      "activity": {
+        "name": "Standard",
+        "icon": "https://design.swedishfit.com/vf7862552f2bed135/common/img/activity/icon_30_standard.svg"
+      },
+      "teacher": "Suzie R",
+      "status": "AVAILABLE",
+      "link": "https://www.swedishfit.fr/cours/detail/751001"
+    },
+    {
+      "timestamp": "2026-12-13T09:30:00.000Z",
+      "location": "Paris 11 Charles Péguy",
+      "activity": {
+        "name": "Pilates",
+        "icon": "https://design.swedishfit.com/vf7862552f2bed135/common/img/activity/icon_80_pilates.svg"
+      },
+      "teacher": "Salima K",
+      "status": "AVAILABLE",
+      "link": "https://www.swedishfit.fr/cours/detail/760904"
+    },
+    {
+      "timestamp": "2026-12-13T09:30:00.000Z",
+      "location": "Paris 14 Sainte Catherine Labouré",
+      "activity": {
+        "name": "Pilates",
+        "icon": "https://design.swedishfit.com/vf7862552f2bed135/common/img/activity/icon_80_pilates.svg"
+      },
+      "teacher": "Alain N",
+      "status": "AVAILABLE",
+      "link": "https://www.swedishfit.fr/cours/detail/752710"
+    },
+    {
+      "timestamp": "2026-12-13T09:30:00.000Z",
+      "location": "Paris 20 Prairies",
+      "activity": {
+        "name": "Standard",
+        "icon": "https://design.swedishfit.com/vf7862552f2bed135/common/img/activity/icon_30_standard.svg"
+      },
+      "teacher": "Chloé R",
+      "status": "AVAILABLE",
+      "link": "https://www.swedishfit.fr/cours/detail/761030"
+    },
+    {
+      "timestamp": "2026-12-13T10:00:00.000Z",
+      "location": "Paris  9 Bergère",
+      "activity": {
+        "name": "Cardio Pump",
+        "icon": "https://design.swedishfit.com/vf7862552f2bed135/common/img/activity/icon_46_cardiopump.svg"
+      },
+      "teacher": "Flora R",
+      "status": "AVAILABLE",
+      "link": "https://www.swedishfit.fr/cours/detail/755449"
+    },
+    {
+      "timestamp": "2026-12-13T10:00:00.000Z",
+      "location": "Paris 10 Chaudron",
+      "activity": {
+        "name": "Core",
+        "icon": "https://design.swedishfit.com/vf7862552f2bed135/common/img/activity/icon_95_core.svg"
+      },
+      "teacher": "Joaquine B",
+      "status": "AVAILABLE",
+      "link": "https://www.swedishfit.fr/cours/detail/754056"
+    },
+    {
+      "timestamp": "2026-12-13T10:00:00.000Z",
+      "location": "Paris 12 Arago",
+      "activity": {
+        "name": "Intensif",
+        "icon": "https://design.swedishfit.com/vf7862552f2bed135/common/img/activity/icon_40_intensif.svg"
+      },
+      "teacher": "Laura B",
+      "status": "AVAILABLE",
+      "link": "https://www.swedishfit.fr/cours/detail/749241"
+    },
+    {
+      "timestamp": "2026-12-13T10:00:00.000Z",
+      "location": "Paris 13 Gymnase Rodin",
+      "activity": {
+        "name": "Standard",
+        "icon": "https://design.swedishfit.com/vf7862552f2bed135/common/img/activity/icon_30_standard.svg"
+      },
+      "teacher": "Alexis D",
+      "status": "AVAILABLE",
+      "link": "https://www.swedishfit.fr/cours/detail/748678"
+    },
+    {
+      "timestamp": "2026-12-13T10:00:00.000Z",
+      "location": "Paris 17 Champerret",
+      "activity": {
+        "name": "Standard",
+        "icon": "https://design.swedishfit.com/vf7862552f2bed135/common/img/activity/icon_30_standard.svg"
+      },
+      "teacher": "Capucine",
+      "status": "AVAILABLE",
+      "link": "https://www.swedishfit.fr/cours/detail/749954"
+    },
+    {
+      "timestamp": "2026-12-13T10:00:00.000Z",
+      "location": "Paris 18 Saint-Louis",
+      "activity": {
+        "name": "Standard",
+        "icon": "https://design.swedishfit.com/vf7862552f2bed135/common/img/activity/icon_30_standard.svg"
+      },
+      "teacher": "Sandrine L",
+      "status": "AVAILABLE",
+      "link": "https://www.swedishfit.fr/cours/detail/756256"
+    },
+    {
+      "timestamp": "2026-12-13T10:00:00.000Z",
+      "location": "Paris 19 L'Initiative",
+      "activity": {
+        "name": "Standard",
+        "icon": "https://design.swedishfit.com/vf7862552f2bed135/common/img/activity/icon_30_standard.svg"
+      },
+      "teacher": "Vincent H",
+      "status": "AVAILABLE",
+      "link": "https://www.swedishfit.fr/cours/detail/760916"
+    },
+    {
+      "timestamp": "2026-12-13T10:30:00.000Z",
+      "location": "Paris  8 Fénelon Sainte Marie",
+      "activity": {
+        "name": "Yoga",
+        "icon": "https://design.swedishfit.com/vf7862552f2bed135/common/img/activity/icon_75_yoga.svg"
+      },
+      "teacher": "Violette F",
+      "status": "AVAILABLE",
+      "link": "https://www.swedishfit.fr/cours/detail/751018"
+    },
+    {
+      "timestamp": "2026-12-13T10:30:00.000Z",
+      "location": "Paris 11 Charles Péguy",
+      "activity": {
+        "name": "Dance",
+        "icon": "https://design.swedishfit.com/vf7862552f2bed135/common/img/activity/icon_67_dance.svg"
+      },
+      "teacher": "Salima K",
+      "status": "AVAILABLE",
+      "link": "https://www.swedishfit.fr/cours/detail/760910"
+    },
+    {
+      "timestamp": "2026-12-13T10:30:00.000Z",
+      "location": "Paris 14 Cité Universitaire - Arts et Métiers",
+      "activity": {
+        "name": "Standard",
+        "icon": "https://design.swedishfit.com/vf7862552f2bed135/common/img/activity/icon_30_standard.svg"
+      },
+      "teacher": "Camille PH",
+      "status": "AVAILABLE",
+      "link": "https://www.swedishfit.fr/cours/detail/752725"
+    },
+    {
+      "timestamp": "2026-12-13T10:30:00.000Z",
+      "location": "Paris 14 Sainte Catherine Labouré",
+      "activity": {
+        "name": "Standard",
+        "icon": "https://design.swedishfit.com/vf7862552f2bed135/common/img/activity/icon_30_standard.svg"
+      },
+      "teacher": "Alain N",
+      "status": "AVAILABLE",
+      "link": "https://www.swedishfit.fr/cours/detail/752743"
+    },
+    {
+      "timestamp": "2026-12-13T10:30:00.000Z",
+      "location": "Paris 20 Prairies",
+      "activity": {
+        "name": "Pilates",
+        "icon": "https://design.swedishfit.com/vf7862552f2bed135/common/img/activity/icon_80_pilates.svg"
+      },
+      "teacher": "Chloé R",
+      "status": "AVAILABLE",
+      "link": "https://www.swedishfit.fr/cours/detail/761034"
+    },
+    {
+      "timestamp": "2026-12-13T11:00:00.000Z",
+      "location": "Paris  9 Bergère",
+      "activity": {
+        "name": "Standard",
+        "icon": "https://design.swedishfit.com/vf7862552f2bed135/common/img/activity/icon_30_standard.svg"
+      },
+      "teacher": "Jen",
+      "status": "AVAILABLE",
+      "link": "https://www.swedishfit.fr/cours/detail/755467"
+    },
+    {
+      "timestamp": "2026-12-13T11:00:00.000Z",
+      "location": "Paris 10 Chaudron",
+      "activity": {
+        "name": "Flex",
+        "icon": "https://design.swedishfit.com/vf7862552f2bed135/common/img/activity/icon_96_flex.svg"
+      },
+      "teacher": "Joaquine B",
+      "status": "AVAILABLE",
+      "link": "https://www.swedishfit.fr/cours/detail/754074"
+    },
+    {
+      "timestamp": "2026-12-13T11:00:00.000Z",
+      "location": "Paris 12 Arago",
+      "activity": {
+        "name": "Standard",
+        "icon": "https://design.swedishfit.com/vf7862552f2bed135/common/img/activity/icon_30_standard.svg"
+      },
+      "teacher": "Thierry G",
+      "status": "AVAILABLE",
+      "link": "https://www.swedishfit.fr/cours/detail/749258"
+    },
+    {
+      "timestamp": "2026-12-13T11:00:00.000Z",
+      "location": "Paris 19 L'Initiative",
+      "activity": {
+        "name": "Yoga",
+        "icon": "https://design.swedishfit.com/vf7862552f2bed135/common/img/activity/icon_75_yoga.svg"
+      },
+      "teacher": "Sarah AB",
+      "status": "AVAILABLE",
+      "link": "https://www.swedishfit.fr/cours/detail/760923"
+    },
+    {
+      "timestamp": "2026-12-13T12:00:00.000Z",
+      "location": "Paris  9 Bergère",
+      "activity": {
+        "name": "Yoga",
+        "icon": "https://design.swedishfit.com/vf7862552f2bed135/common/img/activity/icon_75_yoga.svg"
+      },
+      "teacher": "Arnaud D",
+      "status": "AVAILABLE",
+      "link": "https://www.swedishfit.fr/cours/detail/755485"
+    },
+    {
+      "timestamp": "2026-12-13T12:00:00.000Z",
+      "location": "Paris 10 Chaudron",
+      "activity": {
+        "name": "Cardio Pump",
+        "icon": "https://design.swedishfit.com/vf7862552f2bed135/common/img/activity/icon_46_cardiopump.svg"
+      },
+      "teacher": "Thomas V",
+      "status": "AVAILABLE",
+      "link": "https://www.swedishfit.fr/cours/detail/757875"
+    },
+    {
+      "timestamp": "2026-12-13T16:00:00.000Z",
+      "location": "Paris  7 Sainte-Jeanne-Elisabeth",
+      "activity": {
+        "name": "Core",
+        "icon": "https://design.swedishfit.com/vf7862552f2bed135/common/img/activity/icon_95_core.svg"
+      },
+      "teacher": "Mélanie A",
+      "status": "AVAILABLE",
+      "link": "https://www.swedishfit.fr/cours/detail/751562"
+    },
+    {
+      "timestamp": "2026-12-13T16:00:00.000Z",
+      "location": "Paris  9 Bergère",
+      "activity": {
+        "name": "Standard",
+        "icon": "https://design.swedishfit.com/vf7862552f2bed135/common/img/activity/icon_30_standard.svg"
+      },
+      "teacher": "Livia K",
+      "status": "AVAILABLE",
+      "link": "https://www.swedishfit.fr/cours/detail/755503"
+    },
+    {
+      "timestamp": "2026-12-13T16:00:00.000Z",
+      "location": "Paris 10 Chaudron",
+      "activity": {
+        "name": "Cardio Max",
+        "icon": "https://design.swedishfit.com/vf7862552f2bed135/common/img/activity/icon_48_cardiomax.svg"
+      },
+      "teacher": "Juliette",
+      "status": "AVAILABLE",
+      "link": "https://www.swedishfit.fr/cours/detail/757837"
+    },
+    {
+      "timestamp": "2026-12-13T16:00:00.000Z",
+      "location": "Paris 12 Arago",
+      "activity": {
+        "name": "Circuit",
+        "icon": "https://design.swedishfit.com/vf7862552f2bed135/common/img/activity/icon_47_circuit.svg"
+      },
+      "teacher": "Omar",
+      "status": "AVAILABLE",
+      "link": "https://www.swedishfit.fr/cours/detail/749276"
+    },
+    {
+      "timestamp": "2026-12-13T16:00:00.000Z",
+      "location": "Paris 18 Saint-Louis",
+      "activity": {
+        "name": "Dance",
+        "icon": "https://design.swedishfit.com/vf7862552f2bed135/common/img/activity/icon_67_dance.svg"
+      },
+      "teacher": "Léa",
+      "status": "AVAILABLE",
+      "link": "https://www.swedishfit.fr/cours/detail/759326"
+    },
+    {
+      "timestamp": "2026-12-13T16:30:00.000Z",
+      "location": "Paris 13 Gymnase Rodin",
+      "activity": {
+        "name": "Standard",
+        "icon": "https://design.swedishfit.com/vf7862552f2bed135/common/img/activity/icon_30_standard.svg"
+      },
+      "teacher": "Mathieu La",
+      "status": "AVAILABLE",
+      "link": "https://www.swedishfit.fr/cours/detail/748696"
+    },
+    {
+      "timestamp": "2026-12-13T17:00:00.000Z",
+      "location": "Paris  7 Sainte-Jeanne-Elisabeth",
+      "activity": {
+        "name": "Flex",
+        "icon": "https://design.swedishfit.com/vf7862552f2bed135/common/img/activity/icon_96_flex.svg"
+      },
+      "teacher": "Mélanie A",
+      "status": "AVAILABLE",
+      "link": "https://www.swedishfit.fr/cours/detail/759981"
+    },
+    {
+      "timestamp": "2026-12-13T17:00:00.000Z",
+      "location": "Paris  9 Bergère",
+      "activity": {
+        "name": "Cardio Pump",
+        "icon": "https://design.swedishfit.com/vf7862552f2bed135/common/img/activity/icon_46_cardiopump.svg"
+      },
+      "teacher": "Françoise B",
+      "status": "AVAILABLE",
+      "link": "https://www.swedishfit.fr/cours/detail/755521"
+    },
+    {
+      "timestamp": "2026-12-13T17:00:00.000Z",
+      "location": "Paris 10 Chaudron",
+      "activity": {
+        "name": "Pilates",
+        "icon": "https://design.swedishfit.com/vf7862552f2bed135/common/img/activity/icon_80_pilates.svg"
+      },
+      "teacher": "Juliette",
+      "status": "AVAILABLE",
+      "link": "https://www.swedishfit.fr/cours/detail/757856"
+    },
+    {
+      "timestamp": "2026-12-13T17:00:00.000Z",
+      "location": "Paris 12 Arago",
+      "activity": {
+        "name": "Pilates",
+        "icon": "https://design.swedishfit.com/vf7862552f2bed135/common/img/activity/icon_80_pilates.svg"
+      },
+      "teacher": "Omar",
+      "status": "AVAILABLE",
+      "link": "https://www.swedishfit.fr/cours/detail/749294"
+    },
+    {
+      "timestamp": "2026-12-13T17:00:00.000Z",
+      "location": "Paris 14 La Bruyère",
+      "activity": {
+        "name": "Core",
+        "icon": "https://design.swedishfit.com/vf7862552f2bed135/common/img/activity/icon_95_core.svg"
+      },
+      "teacher": "Leila",
+      "status": "AVAILABLE",
+      "link": "https://www.swedishfit.fr/cours/detail/752757"
+    },
+    {
+      "timestamp": "2026-12-13T17:00:00.000Z",
+      "location": "Paris 18 Saint-Louis",
+      "activity": {
+        "name": "Yoga",
+        "icon": "https://design.swedishfit.com/vf7862552f2bed135/common/img/activity/icon_75_yoga.svg"
+      },
+      "teacher": "Léa",
+      "status": "AVAILABLE",
+      "link": "https://www.swedishfit.fr/cours/detail/756289"
     }
   ]
 }
