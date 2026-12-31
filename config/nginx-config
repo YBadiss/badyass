@@ -106,6 +106,16 @@ server {
         proxy_set_header Host $host;
         proxy_set_header X-Forwarded-Proto $scheme;
     }
+    # Its scripts: about 50 small files per page, with a hash in each name. They keep the app's own long Cache-Control
+    # (the add_header lines here replace the server-level ones, "no-cache" included) and don't count in the limit.
+    location ^~ /darija/assets/ {
+        add_header Strict-Transport-Security "max-age=31536000" always;
+        add_header X-Content-Type-Options "nosniff" always;
+        proxy_pass http://127.0.0.1:3004;
+        proxy_http_version 1.1;
+        proxy_set_header Host $host;
+        proxy_set_header X-Forwarded-Proto $scheme;
+    }
     # Voice uploads: at most 60 s of WAV
     location = /darija/api/voix {
         limit_except POST { deny all; }
