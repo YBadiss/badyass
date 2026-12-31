@@ -1,5 +1,8 @@
 # Rate limit for the LE FIVE API proxy used by /projects/fivefind (per client IP)
 limit_req_zone $binary_remote_addr zone=fivefind_api:1m rate=5r/s;
+# /darija (glossaire-darija, PM2 on :3004). Each voice upload calls a paid AI, on top of the app's daily cap.
+limit_req_zone $binary_remote_addr zone=darija_pages:1m rate=20r/s;
+limit_req_zone $binary_remote_addr zone=darija_voice:1m rate=6r/m;
 
 server {
     server_name badyass.xyz www.badyass.xyz;
@@ -81,6 +84,47 @@ server {
         proxy_set_header Authorization "";
         proxy_hide_header Set-Cookie;
         proxy_hide_header Access-Control-Allow-Origin;
+    }
+
+    # /darija: the glossaire-darija app (its own repo). Not under /projects: it's a server, not a static build.
+    location = /darija {
+        limit_req zone=darija_pages burst=60 nodelay;
+        proxy_pass http://127.0.0.1:3004;
+        proxy_http_version 1.1;
+        proxy_set_header Host $host;
+        proxy_set_header X-Forwarded-Proto $scheme;
+    }
+    location = /darija/ {
+        return 301 /darija;
+    }
+    location ^~ /darija/ {
+        limit_req zone=darija_pages burst=60 nodelay;
+        client_max_body_size 32k;
+        proxy_read_timeout 120s;
+        proxy_pass http://127.0.0.1:3004;
+        proxy_http_version 1.1;
+        proxy_set_header Host $host;
+        proxy_set_header X-Forwarded-Proto $scheme;
+    }
+    # Voice uploads: at most 60 s of WAV
+    location = /darija/api/voix {
+        limit_except POST { deny all; }
+        limit_req zone=darija_voice burst=6 nodelay;
+        limit_req_status 429;
+        client_max_body_size 3M;
+        proxy_read_timeout 120s;
+        proxy_pass http://127.0.0.1:3004;
+        proxy_http_version 1.1;
+        proxy_set_header Host $host;
+        proxy_set_header X-Forwarded-Proto $scheme;
+    }
+    location = /darija/relire/entrer {
+        limit_req zone=darija_voice burst=6 nodelay;
+        client_max_body_size 4k;
+        proxy_pass http://127.0.0.1:3004;
+        proxy_http_version 1.1;
+        proxy_set_header Host $host;
+        proxy_set_header X-Forwarded-Proto $scheme;
     }
 
     # Location block for root (home page) - override root
