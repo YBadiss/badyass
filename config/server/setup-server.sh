@@ -1,6 +1,7 @@
 #!/bin/bash
 # Base setup for the rebuilt droplet (Ubuntu 26.04). Run as root via sudo. Safe to re-run.
-# Users: deploy (CI, owns /var/www, runs PM2, sudo only for nginx test/reload), claude (sudo), admin (owner, sudo).
+# Users: deploy (CI, runs the older sites' PM2, sudo only for nginx test/reload), claude (sudo), admin (owner, sudo).
+# Apps with their own user come after: add-app-user.sh, once per app (docs/app-users.md lists them).
 set -euo pipefail
 export DEBIAN_FRONTEND=noninteractive
 
@@ -65,7 +66,8 @@ env PATH="$PATH:/usr/bin" pm2 startup systemd -u deploy --hp /home/deploy >/dev/
 systemctl enable pm2-deploy >/dev/null
 
 echo "== web dirs"
-chown deploy:deploy /var/www
+# Root's, with the sticky bit: a site can add folders, and only move or delete its own (docs/app-users.md)
+chown root:deploy /var/www && chmod 1775 /var/www
 install -d -m 755 -o deploy -g deploy /var/www/badyass.xyz /var/www/recip.it /var/www/recip.it/data
 
 echo "== nginx"
